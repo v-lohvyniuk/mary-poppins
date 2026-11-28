@@ -1,9 +1,9 @@
 # Learning progress
 
-**Current module:** m04_strings
-**Current step:** m04 concepts 1–2 fully taught; Messages and TextCleanup done (17/21); StatusChecks (concept 3) not started
-**Next session starts with:** quiz (incl. m03-006 else-if "only one runs", m03-007 rule→comparison, m03-003 why-part, new search-word card), then concept 3 (`equals` vs `==`) and StatusChecks
-**Sessions so far:** 7
+**Current module:** m05_git_basics
+**Current step:** m04_strings complete (21/21 PASS, all Done-when items met); m05 not started
+**Next session starts with:** quiz (incl. m04-002 trim trap, m03-006 else-if order, new m04-005 equals card), then m05 concept 1
+**Sessions so far:** 8
 
 ---
 
@@ -11,6 +11,8 @@
 <!-- The tutor adds items here for the lead to look at. Newest first.
      Format: - [ ] YYYY-MM-DD · module · what to look at · why (file/line if relevant)
      The reviewer ticks [x] or deletes items once handled. -->
+- [ ] 2026-11-28 · m04_strings · naming pattern: boolean/vague box names in 3 exercises running (`a`, `number` on 11-27; `statuses`, `currency` in StatusChecks.java:13,25). She declined to rename both times. Maybe worth a short human word on naming as a work habit.
+- [ ] 2026-11-28 · m04_strings · module complete. Quiz m03-003 why-part correct for the first time ("= sets false into the box"); m03-007 right boxes AND direction for the first time (used `>=` for "more than": strict vs non-strict is the remaining gap).
 - [ ] 2026-11-27 · m04_strings · mentionsRefund: she confused the method's input with the search word. Attempts in `contains(...)`: "broken cup" (copied from the javadoc example), then `description` itself (always true), then a box holding the full example sentence "Partial refund: broken cup", then "refund". Got there with level-1/2 nudges (Ctrl+F analogy, "what text is in all three?"). Worth a human moment on "parameter = data that changes per test, literal = fixed". She then added `toLowerCase()` on the description on her own.
 - [ ] 2026-11-27 · m03_conditions · quiz m03-007: answered `dailyLimit > amount` (right boxes, reversed sign) — same direction gap as 11-25. m03-003 why-part again "boolean returns true" (2nd time).
 - [ ] 2026-11-26 · m04_strings · "String methods return a NEW String, the original doesn't change" failed teach-back 3 times (thought `raw.trim();` alone changes `raw`; said "name changes" twice). Right after, she wrote normalizeCurrency correctly with no hints, catching each result in a new box, and then said correctly that `input` stays lower case. Same pattern as `!` on 11-24: gets it in code before she can say it. Linked to the `=` direction gap (only `=` changes a box).
@@ -34,18 +36,25 @@
      Status: open → improving → solid (remove rows that have been solid for 2+ weeks). -->
 | Since | Module | Topic | What goes wrong | Cards | Status |
 |---|---|---|---|---|---|
-| 2026-11-22 | m02_variables_numbers | re-assignment: "current" vs "initial" value; direction of `=` | 11-22: first teach-back said "initial balance". 11-23: quiz card correct, but in Wallet she made new boxes instead of updating `balance` and wrote `x = balance` the wrong way round; needed hint level 3. Got it right in the end. 11-24: m02-007 wrong; thought `apples = pears` links the boxes; wrote `cardBlocked = false` in a condition. 11-25: m02-007 correct ("only cups"), m02-002 correct; m03-001 "don't know" although she'd said "= assign, == compare" minutes earlier; no `=`/`==` slips in code. 11-26: m03-001 correct ("= rewrite a box, == compare"); m03-003 why-part wrong ("boolean is true by default"). 11-27: m02-007 correct ("cups changes, plates same"), but m03-003 why-part wrong again ("boolean returns true") right after | m02-002, m02-007, m03-001, m03-003 | improving |
+| 2026-11-22 | m02_variables_numbers | re-assignment: "current" vs "initial" value; direction of `=` | 11-22: first teach-back said "initial balance". 11-23: quiz card correct, but in Wallet she made new boxes instead of updating `balance` and wrote `x = balance` the wrong way round; needed hint level 3. Got it right in the end. 11-24: m02-007 wrong; thought `apples = pears` links the boxes; wrote `cardBlocked = false` in a condition. 11-25: m02-007 correct ("only cups"), m02-002 correct; m03-001 "don't know" although she'd said "= assign, == compare" minutes earlier; no `=`/`==` slips in code. 11-26: m03-001 correct ("= rewrite a box, == compare"); m03-003 why-part wrong ("boolean is true by default"). 11-27: m02-007 correct ("cups changes, plates same"), but m03-003 why-part wrong again ("boolean returns true") right after. 11-28: m03-003 why-part correct ("sets false into the box"), m03-001 correct | m02-002, m02-007, m03-001, m03-003 | improving |
 | 2026-11-24 | m03_conditions | `!` (NOT) flips true/false | teach-back: "NOR", then "none"; 3 misses. In code she later wrote `!cardBlocked` correctly on her own. 11-25: quiz correct ("flip the meaning"); used `!cardBlocked` in a draft | m03-002, m03-003 | improving |
 | 2026-11-24 | m03_conditions | method computes the answer into a box but returns a fixed `true`/`false` | hasEnoughMoney returned `true`, then `false`, before she returned the box; renamed boxes instead of fixing their content once. 11-25: decide returned `"status"` (the word in quotes) instead of the box; fixed after a level-1 hint (quotes = fixed text). 11-26: quiz m03-004 wrong (answered ">= b", didn't see the `return true`). 11-27: m03-004 correct ("return ok, not true"), m03-008 quotes correct | m03-004, m03-008 | improving |
-| 2026-11-25 | m03_conditions | turning a rule sentence into a comparison (which boxes, which direction) | 11-24 canTransfer: limit vs balance. 11-25 declineReason: limit vs balance again, then right boxes but reversed sign; fixed with level-2 hints. 11-27: quiz m03-007 right boxes, reversed sign | m03-007 | open |
-| 2026-11-26 | m04_strings | String methods return a new String; the original box doesn't change | predicted `raw` = "Olena" after `raw.trim();`; 3 teach-back misses ("name changes"). Then normalizeCurrency correct with new boxes, no hints, and said `input` stays lower case. 11-27 revisit: predicted `clean` right; first said `city` "will change", after photocopier analogy said "original is unchanged, copy is trimmed" ✅ | m04-002 | improving |
-| 2026-11-27 | m03_conditions | else-if chain: only ONE branch runs (the first true one) | quiz m03-006: "three branches" run | m03-006 | open |
+| 2026-11-25 | m03_conditions | turning a rule sentence into a comparison (which boxes, which direction) | 11-24 canTransfer: limit vs balance. 11-25 declineReason: limit vs balance again, then right boxes but reversed sign; fixed with level-2 hints. 11-27: quiz m03-007 right boxes, reversed sign. 11-28: m03-007 right boxes and direction, but `>=` for "more than" | m03-007 | improving |
+| 2026-11-26 | m04_strings | String methods return a new String; the original box doesn't change | predicted `raw` = "Olena" after `raw.trim();`; 3 teach-back misses ("name changes"). Then normalizeCurrency correct with new boxes, no hints, and said `input` stays lower case. 11-27 revisit: predicted `clean` right; first said `city` "will change", after photocopier analogy said "original is unchanged, copy is trimmed" ✅. 11-28: quiz m04-002 wrong ("it cuts spaces", missed that the result is lost) | m04-002 | open |
+| 2026-11-27 | m03_conditions | else-if chain: only ONE branch runs (the first true one) | quiz m03-006: "three branches" run. 11-28: "to the first true condition" ✅, but "don't know" why order matters | m03-006 | improving |
 | 2026-11-27 | m04_strings | parameter (input box, changes per test) vs fixed text to search for | mentionsRefund: searched for the example text, then for `description` itself, then the full example sentence, before "refund" | new search-word card | open |
 
 ---
 
 ## Session log (newest first)
 <!-- /wrap-up inserts each new session directly BELOW this line. Do not reorder. -->
+### Session 8 · 2026-11-28 · 56 min (17:53–18:49) · m04_strings
+- **Covered:** quiz; m04 concept 3 (`equals` vs `==`, `equalsIgnoreCase`, `==` still right for numbers); StatusChecks exercise → m04 complete
+- **Teach-back:** `equals` vs `==`: after a nudge 🔁 (predicted `==` gives true; first teach-back "equals compares objects, == compares references", then "we compare the text in the boxes, like what's on the receipt")
+- **Quiz:** 5/7 correct (m04-002 trim trap, m03-006 order part wrong)
+- **Exercise:** PASS 21/21 · StatusChecks done with no hints · highest hint level: 0 · review: boolean names `statuses` (line 13) and `currency` (line 25) misleading; she chose not to rename
+- **Mood / energy:** focused, efficient; short answers; skipped the break and chose to stop at 56 min
+- **Next:** quiz (incl. m04-002, m03-006, m04-005), then m05 concept 1
 ### Session 7 · 2026-11-27 · 86 min (18:56–20:22) · m04_strings
 - **Covered:** quiz; revisit "methods give a new String"; rest of concept 2 (`startsWith`, `contains`, `toLowerCase`, capitals trap); TextCleanup.isUkrainianIban and mentionsRefund
 - **Teach-back:** methods give a new String: after re-explaining 🔁 (photocopier analogy worked) · startsWith/contains: after a nudge 🔁 (first missed "boolean" and the capitals trap, then named both)

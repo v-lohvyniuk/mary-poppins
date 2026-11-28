@@ -10,19 +10,19 @@ public class StatusChecks {
 
     /** Is the status exactly "APPROVED"? */
     static boolean isApproved(String status) {
-        // TODO: compare the status with "APPROVED"
-        return false;
+        boolean statuses = status.equals("APPROVED");
+        return statuses;
     }
 
     /** A status is final if it is "APPROVED" or "DECLINED" (anything else, like "PENDING", can still change). */
     static boolean isFinal(String status) {
-        // TODO: check for either final status
-        return false;
+        boolean statusFinal = status.equals("APPROVED") || status.equals("DECLINED");
+        return statusFinal;
     }
 
     /** Are the two currency codes the same, ignoring capitals? Example: ("eur", "EUR") -> true */
     static boolean isSameCurrency(String first, String second) {
-        // TODO: compare the two currency codes, ignoring capitals
-        return false;
+        boolean currency = first.equalsIgnoreCase(second);
+        return currency;
     }
 }

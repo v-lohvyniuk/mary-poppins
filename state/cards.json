@@ -247,8 +247,8 @@
         "= puts a value into a variable",
         "== asks whether two values are equal (gives true or false)"
       ],
-      "interval_days": 2,
-      "due_date": "2026-11-28",
+      "interval_days": 4,
+      "due_date": "2026-12-02",
       "history": [
         {
           "date": "2026-11-25",
@@ -256,6 +256,10 @@
         },
         {
           "date": "2026-11-26",
+          "result": "correct"
+        },
+        {
+          "date": "2026-11-28",
           "result": "correct"
         }
       ]
@@ -269,11 +273,15 @@
         "|| = OR: at least one must be true",
         "! = NOT: flips true and false"
       ],
-      "interval_days": 2,
-      "due_date": "2026-11-27",
+      "interval_days": 4,
+      "due_date": "2026-12-02",
       "history": [
         {
           "date": "2026-11-25",
+          "result": "correct"
+        },
+        {
+          "date": "2026-11-28",
           "result": "correct"
         }
       ]
@@ -286,8 +294,8 @@
         "put ! in front: !cardBlocked flips true and false",
         "a single = puts false INTO the box, it does not ask a question"
       ],
-      "interval_days": 1,
-      "due_date": "2026-11-28",
+      "interval_days": 2,
+      "due_date": "2026-11-30",
       "history": [
         {
           "date": "2026-11-26",
@@ -296,6 +304,10 @@
         {
           "date": "2026-11-27",
           "result": "wrong"
+        },
+        {
+          "date": "2026-11-28",
+          "result": "correct"
         }
       ]
     },
@@ -348,10 +360,14 @@
         "the final else runs only if nothing above was true"
       ],
       "interval_days": 1,
-      "due_date": "2026-11-28",
+      "due_date": "2026-11-29",
       "history": [
         {
           "date": "2026-11-27",
+          "result": "wrong"
+        },
+        {
+          "date": "2026-11-28",
           "result": "wrong"
         }
       ]
@@ -365,12 +381,16 @@
         "keep the sentence order: amount, then more than, then limit",
         "test it with real numbers: 1000 vs limit 50000 should be false"
       ],
-      "interval_days": 1,
-      "due_date": "2026-11-28",
+      "interval_days": 2,
+      "due_date": "2026-11-30",
       "history": [
         {
           "date": "2026-11-27",
           "result": "wrong"
+        },
+        {
+          "date": "2026-11-28",
+          "result": "correct"
         }
       ]
     },
@@ -399,9 +419,14 @@
         "Total: 23 (left to right: text + 2 is text, then + 3)",
         "put the maths in parentheses: \"Total: \" + (2 + 3)"
       ],
-      "interval_days": 1,
-      "due_date": "2026-11-27",
-      "history": []
+      "interval_days": 2,
+      "due_date": "2026-11-30",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "result": "correct"
+        }
+      ]
     },
     {
       "id": "m04-002",
@@ -412,8 +437,13 @@
         "you must catch the result with =, for example name = name.trim(); or a new box"
       ],
       "interval_days": 1,
-      "due_date": "2026-11-27",
-      "history": []
+      "due_date": "2026-11-29",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "result": "wrong"
+        }
+      ]
     },
     {
       "id": "m04-003",
@@ -439,6 +469,31 @@
       ],
       "interval_days": 1,
       "due_date": "2026-11-28",
+      "history": []
+    },
+    {
+      "id": "m04-005",
+      "module": "m04_strings",
+      "question": "Why use equals instead of == for Strings?",
+      "expected_answer": [
+        "== checks if it is the very same object (same reference, same sheet of paper)",
+        "equals checks if the letters are the same",
+        "text from an API or file is a different object, so == fails even when the letters match"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-11-29",
+      "history": []
+    },
+    {
+      "id": "m03-009",
+      "module": "m03_conditions",
+      "question": "The rule says: amount is MORE THAN the limit. Is that > or >=? What happens when amount equals the limit?",
+      "expected_answer": [
+        "more than means strictly bigger, so >",
+        "with >= an amount exactly equal to the limit would also count: a boundary value bug"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-11-29",
       "history": []
     }
   ]
