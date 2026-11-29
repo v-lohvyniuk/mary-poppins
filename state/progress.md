@@ -1,9 +1,9 @@
 # Learning progress
 
 **Current module:** m05_git_basics
-**Current step:** m04_strings complete (21/21 PASS, all Done-when items met); m05 not started
-**Next session starts with:** quiz (incl. m04-002 trim trap, m03-006 else-if order, new m04-005 equals card), then m05 concept 1
-**Sessions so far:** 8
+**Current step:** m05 concept 1 (terminal) done; concept 2 three places done, second half (`git status --short` 2-letter codes) started but not accepted
+**Next session starts with:** quiz (incl. m04-003 startsWith/contains, m03-006 else-if order, new m05-001/002), then re-teach the `git status --short` codes (first letter = tray, second = table; start from ONE code, `MM`), then StatusLines exercise
+**Sessions so far:** 9
 
 ---
 
@@ -11,6 +11,8 @@
 <!-- The tutor adds items here for the lead to look at. Newest first.
      Format: - [ ] YYYY-MM-DD · module · what to look at · why (file/line if relevant)
      The reviewer ticks [x] or deletes items once handled. -->
+- [ ] 2026-11-29 · m05_git_basics · reading `git status --short` codes: 3 misses on "what happened to `MM recipe.java`?" She read the 5-line example list as one story (steps in sequence), then answered "git add, git commit", then "git status" for the second edit. Yet minutes earlier she answered the recipe-card question ("edit after putting in tray → on the table") right, and her three-places teach-back was correct. The gap is mapping letters → places → actions. Maybe a different first example: one file, one code at a time, built up live in her own repo.
+- [ ] 2026-11-29 · m03_conditions · quiz card m03-006 (else-if order) now wrong 3 times: "one branch" is now right, but "why order matters" is still vague ("because of logic and rules"). A human moment with a real case where order changes the result may help.
 - [ ] 2026-11-28 · m04_strings · naming pattern: boolean/vague box names in 3 exercises running (`a`, `number` on 11-27; `statuses`, `currency` in StatusChecks.java:13,25). She declined to rename both times. Maybe worth a short human word on naming as a work habit.
 - [ ] 2026-11-28 · m04_strings · module complete. Quiz m03-003 why-part correct for the first time ("= sets false into the box"); m03-007 right boxes AND direction for the first time (used `>=` for "more than": strict vs non-strict is the remaining gap).
 - [ ] 2026-11-27 · m04_strings · mentionsRefund: she confused the method's input with the search word. Attempts in `contains(...)`: "broken cup" (copied from the javadoc example), then `description` itself (always true), then a box holding the full example sentence "Partial refund: broken cup", then "refund". Got there with level-1/2 nudges (Ctrl+F analogy, "what text is in all three?"). Worth a human moment on "parameter = data that changes per test, literal = fixed". She then added `toLowerCase()` on the description on her own.
@@ -40,14 +42,23 @@
 | 2026-11-24 | m03_conditions | `!` (NOT) flips true/false | teach-back: "NOR", then "none"; 3 misses. In code she later wrote `!cardBlocked` correctly on her own. 11-25: quiz correct ("flip the meaning"); used `!cardBlocked` in a draft | m03-002, m03-003 | improving |
 | 2026-11-24 | m03_conditions | method computes the answer into a box but returns a fixed `true`/`false` | hasEnoughMoney returned `true`, then `false`, before she returned the box; renamed boxes instead of fixing their content once. 11-25: decide returned `"status"` (the word in quotes) instead of the box; fixed after a level-1 hint (quotes = fixed text). 11-26: quiz m03-004 wrong (answered ">= b", didn't see the `return true`). 11-27: m03-004 correct ("return ok, not true"), m03-008 quotes correct | m03-004, m03-008 | improving |
 | 2026-11-25 | m03_conditions | turning a rule sentence into a comparison (which boxes, which direction) | 11-24 canTransfer: limit vs balance. 11-25 declineReason: limit vs balance again, then right boxes but reversed sign; fixed with level-2 hints. 11-27: quiz m03-007 right boxes, reversed sign. 11-28: m03-007 right boxes and direction, but `>=` for "more than" | m03-007 | improving |
-| 2026-11-26 | m04_strings | String methods return a new String; the original box doesn't change | predicted `raw` = "Olena" after `raw.trim();`; 3 teach-back misses ("name changes"). Then normalizeCurrency correct with new boxes, no hints, and said `input` stays lower case. 11-27 revisit: predicted `clean` right; first said `city` "will change", after photocopier analogy said "original is unchanged, copy is trimmed" ✅. 11-28: quiz m04-002 wrong ("it cuts spaces", missed that the result is lost) | m04-002 | open |
-| 2026-11-27 | m03_conditions | else-if chain: only ONE branch runs (the first true one) | quiz m03-006: "three branches" run. 11-28: "to the first true condition" ✅, but "don't know" why order matters | m03-006 | improving |
-| 2026-11-27 | m04_strings | parameter (input box, changes per test) vs fixed text to search for | mentionsRefund: searched for the example text, then for `description` itself, then the full example sentence, before "refund" | new search-word card | open |
+| 2026-11-26 | m04_strings | String methods return a new String; the original box doesn't change | predicted `raw` = "Olena" after `raw.trim();`; 3 teach-back misses ("name changes"). Then normalizeCurrency correct with new boxes, no hints, and said `input` stays lower case. 11-27 revisit: predicted `clean` right; first said `city` "will change", after photocopier analogy said "original is unchanged, copy is trimmed" ✅. 11-28: quiz m04-002 wrong ("it cuts spaces", missed that the result is lost). 11-29: m04-002 correct ("creates new string, previous remains the same") | m04-002 | improving |
+| 2026-11-27 | m03_conditions | else-if chain: only ONE branch runs (the first true one) | quiz m03-006: "three branches" run. 11-28: "to the first true condition" ✅, but "don't know" why order matters. 11-29: "one branch" ✅, why-order still vague ("logic and rules"); 3rd wrong. Re-explained with bank triage (stolen card checked after "small amount") | m03-006 | improving |
+| 2026-11-27 | m04_strings | parameter (input box, changes per test) vs fixed text to search for | mentionsRefund: searched for the example text, then for `description` itself, then the full example sentence, before "refund". 11-29: quiz m04-004 correct ("search in text, search for in quotes") | m04-004 | improving |
+| 2026-11-29 | m04_strings | startsWith/contains return a boolean; capitals trap | quiz m04-003: got beginning vs anywhere, missed "boolean" and the capitals trap; seemed to read the placeholder "x" as a literal small letter | m04-003 | open |
+| 2026-11-29 | m05_git_basics | reading `git status --short` codes (1st letter = staging, 2nd = working folder) | 3 misses on `MM`: read the example list as one sequence, then "add, commit", then "git status" as the second edit. Recipe-card version of the same question was right | new MM card | open |
 
 ---
 
 ## Session log (newest first)
 <!-- /wrap-up inserts each new session directly BELOW this line. Do not reorder. -->
+### Session 9 · 2026-11-29 · 69 min incl. ~17 min break (21:18–22:27) · m05_git_basics
+- **Covered:** quiz; m05 concept 1 (Terminal: pwd, ls, ls -a, cd, cd ..); concept 2 three places (working folder, staging, history); started `git status --short` codes
+- **Teach-back:** Terminal: first try ✅ (was first in the wrong project, GenericsUdemy; noticed via pwd and cd'd to merry-poppins herself) · three places: first try ✅ (recipe-tray check right too) · status codes: not yet ❌ (3 misses on `MM`)
+- **Quiz:** 5/7 correct (m04-003 startsWith/contains, m03-006 why-order wrong; m04-002 trim trap right for the first time)
+- **Exercise:** not started · highest hint level: 0
+- **Mood / energy:** steady and willing; took a 10-min break at 21 min; short answers near the end; chose to wrap up at 68 min
+- **Next:** quiz, then re-teach the status codes one at a time (start from `MM`, maybe live in her repo), then StatusLines exercise
 ### Session 8 · 2026-11-28 · 56 min (17:53–18:49) · m04_strings
 - **Covered:** quiz; m04 concept 3 (`equals` vs `==`, `equalsIgnoreCase`, `==` still right for numbers); StatusChecks exercise → m04 complete
 - **Teach-back:** `equals` vs `==`: after a nudge 🔁 (predicted `==` gives true; first teach-back "equals compares objects, == compares references", then "we compare the text in the boxes, like what's on the receipt")

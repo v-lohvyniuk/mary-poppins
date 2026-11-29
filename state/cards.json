@@ -8,8 +8,8 @@
         "the place where the program starts",
         "its lines run from top to bottom, in order"
       ],
-      "interval_days": 4,
-      "due_date": "2026-11-28",
+      "interval_days": 8,
+      "due_date": "2026-12-07",
       "history": [
         {
           "date": "2026-11-22",
@@ -17,6 +17,10 @@
         },
         {
           "date": "2026-11-24",
+          "result": "correct"
+        },
+        {
+          "date": "2026-11-29",
           "result": "correct"
         }
       ]
@@ -29,8 +33,8 @@
         "prints the text between the quotes to the console",
         "one println = one line"
       ],
-      "interval_days": 4,
-      "due_date": "2026-11-28",
+      "interval_days": 8,
+      "due_date": "2026-12-07",
       "history": [
         {
           "date": "2026-11-22",
@@ -38,6 +42,10 @@
         },
         {
           "date": "2026-11-24",
+          "result": "correct"
+        },
+        {
+          "date": "2026-11-29",
           "result": "correct"
         }
       ]
@@ -319,8 +327,8 @@
         "it always hands back true, whatever the values are",
         "return the box with the real answer: return ok;"
       ],
-      "interval_days": 2,
-      "due_date": "2026-11-29",
+      "interval_days": 4,
+      "due_date": "2026-12-03",
       "history": [
         {
           "date": "2026-11-26",
@@ -328,6 +336,10 @@
         },
         {
           "date": "2026-11-27",
+          "result": "correct"
+        },
+        {
+          "date": "2026-11-29",
           "result": "correct"
         }
       ]
@@ -360,7 +372,7 @@
         "the final else runs only if nothing above was true"
       ],
       "interval_days": 1,
-      "due_date": "2026-11-29",
+      "due_date": "2026-11-30",
       "history": [
         {
           "date": "2026-11-27",
@@ -368,6 +380,10 @@
         },
         {
           "date": "2026-11-28",
+          "result": "wrong"
+        },
+        {
+          "date": "2026-11-29",
           "result": "wrong"
         }
       ]
@@ -436,12 +452,16 @@
         "nothing: String methods hand back a NEW String, the original stays the same",
         "you must catch the result with =, for example name = name.trim(); or a new box"
       ],
-      "interval_days": 1,
-      "due_date": "2026-11-29",
+      "interval_days": 2,
+      "due_date": "2026-12-01",
       "history": [
         {
           "date": "2026-11-28",
           "result": "wrong"
+        },
+        {
+          "date": "2026-11-29",
+          "result": "correct"
         }
       ]
     },
@@ -455,8 +475,13 @@
         "they care about capitals: lisbon is not Lisbon"
       ],
       "interval_days": 1,
-      "due_date": "2026-11-28",
-      "history": []
+      "due_date": "2026-11-30",
+      "history": [
+        {
+          "date": "2026-11-29",
+          "result": "wrong"
+        }
+      ]
     },
     {
       "id": "m04-004",
@@ -467,9 +492,14 @@
         "the part in quotes is the fixed word you search for, like the Ctrl+F box",
         "searching a text inside itself is always true"
       ],
-      "interval_days": 1,
-      "due_date": "2026-11-28",
-      "history": []
+      "interval_days": 2,
+      "due_date": "2026-12-01",
+      "history": [
+        {
+          "date": "2026-11-29",
+          "result": "correct"
+        }
+      ]
     },
     {
       "id": "m04-005",
@@ -494,6 +524,45 @@
       ],
       "interval_days": 1,
       "due_date": "2026-11-29",
+      "history": []
+    },
+    {
+      "id": "m05-001",
+      "module": "m05_git_basics",
+      "question": "In the Terminal, what do pwd, ls -a and cd .. do?",
+      "expected_answer": [
+        "pwd shows which folder you are in",
+        "ls -a lists all files, also hidden ones that start with a dot",
+        "cd .. goes one folder up (with a space after cd)"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-11-30",
+      "history": []
+    },
+    {
+      "id": "m05-002",
+      "module": "m05_git_basics",
+      "question": "What are Git three places for a change, and which command moves it to the next one?",
+      "expected_answer": [
+        "working folder: the files you edit",
+        "staging area: git add puts a change here",
+        "history: git commit saves everything staged as one snapshot"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-11-30",
+      "history": []
+    },
+    {
+      "id": "m05-003",
+      "module": "m05_git_basics",
+      "question": "In git status --short you see MM recipe.java. What happened to this file, in order?",
+      "expected_answer": [
+        "first letter is the staging area, second letter is the working folder",
+        "you edited it, ran git add, then edited it again",
+        "the newest edit is not staged yet: git add again before commit"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-11-30",
       "history": []
     }
   ]
