@@ -1,9 +1,9 @@
 # Learning progress
 
 **Current module:** m05_git_basics
-**Current step:** m05 concept 1 (terminal) done; concept 2 three places done, second half (`git status --short` 2-letter codes) started but not accepted
-**Next session starts with:** quiz (incl. m04-003 startsWith/contains, m03-006 else-if order, new m05-001/002), then re-teach the `git status --short` codes (first letter = tray, second = table; start from ONE code, `MM`), then StatusLines exercise
-**Sessions so far:** 9
+**Current step:** m05 concepts 1-2 done (terminal, three places, status codes); StatusLines done (module 16/32 tests passing); GitCounter, IgnoreRules, PushCheck not started
+**Next session starts with:** quiz (13 cards left from 11-30, incl. m03-006 else-if order, m04-003, m05-001/002/003, plus new m05-004 to 007), then m05 concept 3 (commit, `git log`, `git diff`, messages)
+**Sessions so far:** 10
 
 ---
 
@@ -11,6 +11,7 @@
 <!-- The tutor adds items here for the lead to look at. Newest first.
      Format: - [ ] YYYY-MM-DD · module · what to look at · why (file/line if relevant)
      The reviewer ticks [x] or deletes items once handled. -->
+- [ ] 2026-11-30 · m05_git_basics · test gap in StatusLinesTest: her first hasUnstagedChanges used `contains(" M") || contains("MM") || contains("AM")` and all StatusLines tests passed. It wrongly returns true for `A  Main.java` (the space + M before the file name). Tutor raised it in review; she named the fix (startsWith) herself and applied it. Consider adding that case.
 - [ ] 2026-11-29 · m05_git_basics · reading `git status --short` codes: 3 misses on "what happened to `MM recipe.java`?" She read the 5-line example list as one story (steps in sequence), then answered "git add, git commit", then "git status" for the second edit. Yet minutes earlier she answered the recipe-card question ("edit after putting in tray → on the table") right, and her three-places teach-back was correct. The gap is mapping letters → places → actions. Maybe a different first example: one file, one code at a time, built up live in her own repo.
 - [ ] 2026-11-29 · m03_conditions · quiz card m03-006 (else-if order) now wrong 3 times: "one branch" is now right, but "why order matters" is still vague ("because of logic and rules"). A human moment with a real case where order changes the result may help.
 - [ ] 2026-11-28 · m04_strings · naming pattern: boolean/vague box names in 3 exercises running (`a`, `number` on 11-27; `statuses`, `currency` in StatusChecks.java:13,25). She declined to rename both times. Maybe worth a short human word on naming as a work habit.
@@ -45,13 +46,20 @@
 | 2026-11-26 | m04_strings | String methods return a new String; the original box doesn't change | predicted `raw` = "Olena" after `raw.trim();`; 3 teach-back misses ("name changes"). Then normalizeCurrency correct with new boxes, no hints, and said `input` stays lower case. 11-27 revisit: predicted `clean` right; first said `city` "will change", after photocopier analogy said "original is unchanged, copy is trimmed" ✅. 11-28: quiz m04-002 wrong ("it cuts spaces", missed that the result is lost). 11-29: m04-002 correct ("creates new string, previous remains the same") | m04-002 | improving |
 | 2026-11-27 | m03_conditions | else-if chain: only ONE branch runs (the first true one) | quiz m03-006: "three branches" run. 11-28: "to the first true condition" ✅, but "don't know" why order matters. 11-29: "one branch" ✅, why-order still vague ("logic and rules"); 3rd wrong. Re-explained with bank triage (stolen card checked after "small amount") | m03-006 | improving |
 | 2026-11-27 | m04_strings | parameter (input box, changes per test) vs fixed text to search for | mentionsRefund: searched for the example text, then for `description` itself, then the full example sentence, before "refund". 11-29: quiz m04-004 correct ("search in text, search for in quotes") | m04-004 | improving |
-| 2026-11-29 | m04_strings | startsWith/contains return a boolean; capitals trap | quiz m04-003: got beginning vs anywhere, missed "boolean" and the capitals trap; seemed to read the placeholder "x" as a literal small letter | m04-003 | open |
-| 2026-11-29 | m05_git_basics | reading `git status --short` codes (1st letter = staging, 2nd = working folder) | 3 misses on `MM`: read the example list as one sequence, then "add, commit", then "git status" as the second edit. Recipe-card version of the same question was right | new MM card | open |
+| 2026-11-29 | m04_strings | startsWith/contains return a boolean; capitals trap | quiz m04-003: got beginning vs anywhere, missed "boolean" and the capitals trap; seemed to read the placeholder "x" as a literal small letter. 11-30: named startsWith + boolean correctly before the exercise, but used `contains` in hasUnstagedChanges (false positive); named the fix herself after level 1 nudges. Card not quizzed | m04-003, m05-006 | improving |
+| 2026-11-29 | m05_git_basics | reading `git status --short` codes (1st letter = staging, 2nd = working folder) | 3 misses on `MM`: read the example list as one sequence, then "add, commit", then "git status" as the second edit. Recipe-card version of the same question was right. 11-30: two-column table (tray / table) plus email-attachment analogy worked. First said commit saves the table edit (reversed), then right; teach-back accepted. `AM` missed twice (said ` M`, empty tray), then right with reasons | m05-003, m05-004, m05-005, m05-007 | improving |
 
 ---
 
 ## Session log (newest first)
 <!-- /wrap-up inserts each new session directly BELOW this line. Do not reorder. -->
+### Session 10 · 2026-11-30 · 91 min incl. ~10 min break (15:38–17:09) · m05_git_basics
+- **Covered:** quiz; `git status --short` codes (`MM`, ` M`, `??`, `A `, `AM`); StatusLines exercise (all three methods)
+- **Teach-back:** status codes: after re-explaining 🔁 (first reversed what commit takes; two-column table + email attachment analogy worked) · `??`/`A `/`AM`: after two misses on `AM` 🔁
+- **Quiz:** 7/7 correct (m03-005 after one clarifying question; m01-004 and m04-005 borderline, main idea right)
+- **Exercise:** in progress, 16/32: StatusLines done; GitCounter, IgnoreRules, PushCheck not started · highest hint level: 1 · review: hasUnstagedChanges used `contains` (false positive on `A  Main.java`, not caught by tests); she fixed it
+- **Mood / energy:** steady; short answers; chose to do one more method past the wrap-up offer at 78 min
+- **Next:** quiz (13 cards left from 11-30, incl. m03-006, m04-003, m05-001/002/003, plus new m05-004 to 007), then m05 concept 3 (commit, `git log`, `git diff`, messages)
 ### Session 9 · 2026-11-29 · 69 min incl. ~17 min break (21:18–22:27) · m05_git_basics
 - **Covered:** quiz; m05 concept 1 (Terminal: pwd, ls, ls -a, cd, cd ..); concept 2 three places (working folder, staging, history); started `git status --short` codes
 - **Teach-back:** Terminal: first try ✅ (was first in the wrong project, GenericsUdemy; noticed via pwd and cd'd to merry-poppins herself) · three places: first try ✅ (recipe-tray check right too) · status codes: not yet ❌ (3 misses on `MM`)

@@ -58,8 +58,8 @@
         "every instruction ends with ; like a full stop",
         "// starts a comment: a note for humans that Java skips"
       ],
-      "interval_days": 4,
-      "due_date": "2026-11-29",
+      "interval_days": 8,
+      "due_date": "2026-12-08",
       "history": [
         {
           "date": "2026-11-23",
@@ -67,6 +67,10 @@
         },
         {
           "date": "2026-11-25",
+          "result": "correct"
+        },
+        {
+          "date": "2026-11-30",
           "result": "correct"
         }
       ]
@@ -80,8 +84,8 @@
         "the message: what Java expected",
         "fix the first error first, then run again"
       ],
-      "interval_days": 4,
-      "due_date": "2026-11-29",
+      "interval_days": 8,
+      "due_date": "2026-12-08",
       "history": [
         {
           "date": "2026-11-23",
@@ -89,6 +93,10 @@
         },
         {
           "date": "2026-11-25",
+          "result": "correct"
+        },
+        {
+          "date": "2026-11-30",
           "result": "correct"
         }
       ]
@@ -102,8 +110,8 @@
         "balance = the name of the box",
         "100 = the starting value"
       ],
-      "interval_days": 4,
-      "due_date": "2026-11-29",
+      "interval_days": 8,
+      "due_date": "2026-12-08",
       "history": [
         {
           "date": "2026-11-23",
@@ -111,6 +119,10 @@
         },
         {
           "date": "2026-11-25",
+          "result": "correct"
+        },
+        {
+          "date": "2026-11-30",
           "result": "correct"
         }
       ]
@@ -124,8 +136,8 @@
         "subtracts 30",
         "stores the result back in balance (the old value is gone)"
       ],
-      "interval_days": 4,
-      "due_date": "2026-11-29",
+      "interval_days": 8,
+      "due_date": "2026-12-08",
       "history": [
         {
           "date": "2026-11-23",
@@ -133,6 +145,10 @@
         },
         {
           "date": "2026-11-25",
+          "result": "correct"
+        },
+        {
+          "date": "2026-11-30",
           "result": "correct"
         }
       ]
@@ -353,11 +369,15 @@
         "true runs the if block, false runs the else block",
         "always exactly one block runs, never both, never none"
       ],
-      "interval_days": 2,
-      "due_date": "2026-11-29",
+      "interval_days": 4,
+      "due_date": "2026-12-04",
       "history": [
         {
           "date": "2026-11-27",
+          "result": "correct"
+        },
+        {
+          "date": "2026-11-30",
           "result": "correct"
         }
       ]
@@ -418,11 +438,15 @@
         "in double quotes it is fixed text: the word status, letter by letter",
         "without quotes it is the box named status: Java uses what is inside it"
       ],
-      "interval_days": 2,
-      "due_date": "2026-11-29",
+      "interval_days": 4,
+      "due_date": "2026-12-04",
       "history": [
         {
           "date": "2026-11-27",
+          "result": "correct"
+        },
+        {
+          "date": "2026-11-30",
           "result": "correct"
         }
       ]
@@ -510,9 +534,14 @@
         "equals checks if the letters are the same",
         "text from an API or file is a different object, so == fails even when the letters match"
       ],
-      "interval_days": 1,
-      "due_date": "2026-11-29",
-      "history": []
+      "interval_days": 2,
+      "due_date": "2026-12-02",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "result": "correct"
+        }
+      ]
     },
     {
       "id": "m03-009",
@@ -563,6 +592,56 @@
       ],
       "interval_days": 1,
       "due_date": "2026-11-30",
+      "history": []
+    },
+    {
+      "id": "m05-004",
+      "module": "m05_git_basics",
+      "question": "In git status --short, what do ??, space M, M space and A space mean?",
+      "expected_answer": [
+        "?? untracked: a new file Git has never saved",
+        "space M: changed on the table, not staged; M space: staged, ready to commit",
+        "A space: a new file that is staged"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-01",
+      "history": []
+    },
+    {
+      "id": "m05-005",
+      "module": "m05_git_basics",
+      "question": "A new file was added with git add and then edited again. Which 2-letter code do you see, and what does each letter tell you?",
+      "expected_answer": [
+        "AM",
+        "A first: the new file is in the tray (staging)",
+        "M second: a newer edit is on the table (working folder), not staged yet"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-01",
+      "history": []
+    },
+    {
+      "id": "m05-006",
+      "module": "m05_git_basics",
+      "question": "A check reads a 2-letter status code at the start of a line. Why is contains a bug there, even if the tests pass?",
+      "expected_answer": [
+        "contains finds the letters anywhere in the line, for example in the file name",
+        "that gives a false positive; startsWith looks only at the beginning"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-01",
+      "history": []
+    },
+    {
+      "id": "m05-007",
+      "module": "m05_git_basics",
+      "question": "MM menu.txt and you run git commit. Which edit goes into history and which stays behind?",
+      "expected_answer": [
+        "the tray (staged) edit goes into history",
+        "the table edit stays behind; the code becomes space M"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-01",
       "history": []
     }
   ]
