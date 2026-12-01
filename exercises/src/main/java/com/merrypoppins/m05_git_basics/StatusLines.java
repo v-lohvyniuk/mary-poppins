@@ -19,19 +19,19 @@ public class StatusLines {
 
     /** Is the file untracked? (The line starts with "??") */
     static boolean isUntracked(String line) {
-        // TODO
-        return false;
+        boolean untracked = line.startsWith("??");
+        return untracked;
     }
 
     /** Is something staged for this file? (The FIRST letter is M or A) */
     static boolean isStaged(String line) {
-        // TODO
-        return false;
+        boolean staged = line.startsWith("M") ||line.startsWith("A");
+        return staged;
     }
 
     /** Does the file have changes that are NOT staged? (The SECOND letter is M: " M", "MM" or "AM") */
     static boolean hasUnstagedChanges(String line) {
-        // TODO
-        return false;
+        boolean unstagedChanges = line.startsWith(" M") || line.startsWith("MM") || line.startsWith("AM");
+        return unstagedChanges;
     }
 }
