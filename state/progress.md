@@ -1,9 +1,9 @@
 # Learning progress
 
 **Current module:** m05_git_basics
-**Current step:** m05 concepts 1-2 done (terminal, three places, status codes); StatusLines done (module 16/32 tests passing); GitCounter, IgnoreRules, PushCheck not started
-**Next session starts with:** quiz (13 cards left from 11-30, incl. m03-006 else-if order, m04-003, m05-001/002/003, plus new m05-004 to 007), then m05 concept 3 (commit, `git log`, `git diff`, messages)
-**Sessions so far:** 10
+**Current step:** m05 concepts 1-2 done; concept 3 done except the `git diff` why; concept 4 (`.gitignore`) taught, teach-back not done; StatusLines done (16/32 when last checked on 11-30); GitCounter, IgnoreRules, PushCheck not started
+**Next session starts with:** quiz (13 cards left from 12-01, plus m04-003 and new m05-008 to 010), then `git diff` revisit and `.gitignore` teach-back, then concept 5 (push/pull)
+**Sessions so far:** 11
 
 ---
 
@@ -11,6 +11,8 @@
 <!-- The tutor adds items here for the lead to look at. Newest first.
      Format: - [ ] YYYY-MM-DD · module · what to look at · why (file/line if relevant)
      The reviewer ticks [x] or deletes items once handled. -->
+- [ ] 2026-12-01 · m05_git_basics · `git diff` after `git add`: not accepted after 3 tries. Predicted the change still shows, then said it stays "on the table" after `git add`. In a live try she reported the right before/after diff, but the why was again just "on table". Same letters → places → actions gap as the 11-29 note.
+- [ ] 2026-12-01 · m05_git_basics · she staged a `// practice` comment at the top of IgnoreRules.java (a live demo, at the tutor's request). It will be in the Session 11 commit unless she removes it. Not her exercise work.
 - [ ] 2026-11-30 · m05_git_basics · test gap in StatusLinesTest: her first hasUnstagedChanges used `contains(" M") || contains("MM") || contains("AM")` and all StatusLines tests passed. It wrongly returns true for `A  Main.java` (the space + M before the file name). Tutor raised it in review; she named the fix (startsWith) herself and applied it. Consider adding that case.
 - [ ] 2026-11-29 · m05_git_basics · reading `git status --short` codes: 3 misses on "what happened to `MM recipe.java`?" She read the 5-line example list as one story (steps in sequence), then answered "git add, git commit", then "git status" for the second edit. Yet minutes earlier she answered the recipe-card question ("edit after putting in tray → on the table") right, and her three-places teach-back was correct. The gap is mapping letters → places → actions. Maybe a different first example: one file, one code at a time, built up live in her own repo.
 - [ ] 2026-11-29 · m03_conditions · quiz card m03-006 (else-if order) now wrong 3 times: "one branch" is now right, but "why order matters" is still vague ("because of logic and rules"). A human moment with a real case where order changes the result may help.
@@ -44,15 +46,26 @@
 | 2026-11-24 | m03_conditions | method computes the answer into a box but returns a fixed `true`/`false` | hasEnoughMoney returned `true`, then `false`, before she returned the box; renamed boxes instead of fixing their content once. 11-25: decide returned `"status"` (the word in quotes) instead of the box; fixed after a level-1 hint (quotes = fixed text). 11-26: quiz m03-004 wrong (answered ">= b", didn't see the `return true`). 11-27: m03-004 correct ("return ok, not true"), m03-008 quotes correct | m03-004, m03-008 | improving |
 | 2026-11-25 | m03_conditions | turning a rule sentence into a comparison (which boxes, which direction) | 11-24 canTransfer: limit vs balance. 11-25 declineReason: limit vs balance again, then right boxes but reversed sign; fixed with level-2 hints. 11-27: quiz m03-007 right boxes, reversed sign. 11-28: m03-007 right boxes and direction, but `>=` for "more than" | m03-007 | improving |
 | 2026-11-26 | m04_strings | String methods return a new String; the original box doesn't change | predicted `raw` = "Olena" after `raw.trim();`; 3 teach-back misses ("name changes"). Then normalizeCurrency correct with new boxes, no hints, and said `input` stays lower case. 11-27 revisit: predicted `clean` right; first said `city` "will change", after photocopier analogy said "original is unchanged, copy is trimmed" ✅. 11-28: quiz m04-002 wrong ("it cuts spaces", missed that the result is lost). 11-29: m04-002 correct ("creates new string, previous remains the same") | m04-002 | improving |
-| 2026-11-27 | m03_conditions | else-if chain: only ONE branch runs (the first true one) | quiz m03-006: "three branches" run. 11-28: "to the first true condition" ✅, but "don't know" why order matters. 11-29: "one branch" ✅, why-order still vague ("logic and rules"); 3rd wrong. Re-explained with bank triage (stolen card checked after "small amount") | m03-006 | improving |
+| 2026-11-27 | m03_conditions | else-if chain: only ONE branch runs (the first true one) | quiz m03-006: "three branches" run. 11-28: "to the first true condition" ✅, but "don't know" why order matters. 11-29: "one branch" ✅, why-order still vague ("logic and rules"); 3rd wrong. Re-explained with bank triage (stolen card checked after "small amount"). 12-01: "one branch" ✅, why vague at first; after a child/senior ticket example she gave the fix ("age > 60 first"); graded correct | m03-006 | improving |
 | 2026-11-27 | m04_strings | parameter (input box, changes per test) vs fixed text to search for | mentionsRefund: searched for the example text, then for `description` itself, then the full example sentence, before "refund". 11-29: quiz m04-004 correct ("search in text, search for in quotes") | m04-004 | improving |
-| 2026-11-29 | m04_strings | startsWith/contains return a boolean; capitals trap | quiz m04-003: got beginning vs anywhere, missed "boolean" and the capitals trap; seemed to read the placeholder "x" as a literal small letter. 11-30: named startsWith + boolean correctly before the exercise, but used `contains` in hasUnstagedChanges (false positive); named the fix herself after level 1 nudges. Card not quizzed | m04-003, m05-006 | improving |
+| 2026-11-29 | m04_strings | startsWith/contains return a boolean; capitals trap | quiz m04-003: got beginning vs anywhere, missed "boolean" and the capitals trap; seemed to read the placeholder "x" as a literal small letter. 11-30: named startsWith + boolean correctly before the exercise, but used `contains` in hasUnstagedChanges (false positive); named the fix herself after level 1 nudges. Card not quizzed. 12-01: beginning/anywhere and capitals trap right, but said they "give back rows" instead of a boolean (wrong) | m04-003, m05-006 | improving |
 | 2026-11-29 | m05_git_basics | reading `git status --short` codes (1st letter = staging, 2nd = working folder) | 3 misses on `MM`: read the example list as one sequence, then "add, commit", then "git status" as the second edit. Recipe-card version of the same question was right. 11-30: two-column table (tray / table) plus email-attachment analogy worked. First said commit saves the table edit (reversed), then right; teach-back accepted. `AM` missed twice (said ` M`, empty tray), then right with reasons | m05-003, m05-004, m05-005, m05-007 | improving |
+| 2026-12-01 | m05_git_basics | `git diff` shows only what is still on the table (after `git add`: nothing) | 3 misses on the why; right before/after observations in her own repo | m05-009 | open |
+| 2026-12-01 | m05_git_basics | commit (laptop) vs push (GitHub); pull vs push direction | said a commit "sends to repository", then `git pull` sends to GitHub; right after the door analogy | m05-008 | improving |
+| 2026-12-01 | m05_git_basics | `.gitignore` exact-name rule | said `notes.txt.old` is ignored by `notes.txt`; then, after a side-by-side compare, said the text is not the same | m05-010 | improving |
 
 ---
 
 ## Session log (newest first)
 <!-- /wrap-up inserts each new session directly BELOW this line. Do not reorder. -->
+### Session 11 · 2026-12-01 · 96 min incl. ~10 min break (17:01–18:37) · m05_git_basics
+- **Covered:** she pulled m06/m07 from GitHub herself (merge, no conflict); quiz; concept 3 (commit, `git log`, messages, `git diff`); concept 4 (`.gitignore`, three kinds of rules)
+- **Teach-back:** commit vs push: after re-explaining 🔁 · `git diff`: not yet ❌ (3 misses) · `.gitignore`: rule practice done (3 of 4 right, then the exact name after a nudge), teach-back not done
+- **Quiz:** 6/7 correct (m03-006 after an example; m04-003 wrong: "rows" instead of boolean)
+- **Exercise:** not worked on today (StatusLines done; GitCounter, IgnoreRules, PushCheck not started); tests not run · highest hint level: 0
+- **Mood / energy:** willing to continue (said "not yet" to wrapping up twice); some answers covered only part of the question
+- **Next:** quiz (13 cards left from 12-01, plus m04-003 and new m05-008 to 010), then `git diff` revisit and `.gitignore` teach-back, then concept 5 (push/pull)
+
 ### Session 10 · 2026-11-30 · 91 min incl. ~10 min break (15:38–17:09) · m05_git_basics
 - **Covered:** quiz; `git status --short` codes (`MM`, ` M`, `??`, `A `, `AM`); StatusLines exercise (all three methods)
 - **Teach-back:** status codes: after re-explaining 🔁 (first reversed what commit takes; two-column table + email attachment analogy worked) · `??`/`A `/`AM`: after two misses on `AM` 🔁

@@ -161,8 +161,8 @@
         "3",
         "int divided by int drops the decimals (no rounding, just cut off)"
       ],
-      "interval_days": 4,
-      "due_date": "2026-11-30",
+      "interval_days": 8,
+      "due_date": "2026-12-09",
       "history": [
         {
           "date": "2026-11-24",
@@ -170,6 +170,10 @@
         },
         {
           "date": "2026-11-26",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-01",
           "result": "correct"
         }
       ]
@@ -182,8 +186,8 @@
         "the leftover (remainder) of a division",
         "1"
       ],
-      "interval_days": 4,
-      "due_date": "2026-11-30",
+      "interval_days": 8,
+      "due_date": "2026-12-09",
       "history": [
         {
           "date": "2026-11-24",
@@ -191,6 +195,10 @@
         },
         {
           "date": "2026-11-26",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-01",
           "result": "correct"
         }
       ]
@@ -318,8 +326,8 @@
         "put ! in front: !cardBlocked flips true and false",
         "a single = puts false INTO the box, it does not ask a question"
       ],
-      "interval_days": 2,
-      "due_date": "2026-11-30",
+      "interval_days": 4,
+      "due_date": "2026-12-05",
       "history": [
         {
           "date": "2026-11-26",
@@ -331,6 +339,10 @@
         },
         {
           "date": "2026-11-28",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-01",
           "result": "correct"
         }
       ]
@@ -391,8 +403,8 @@
         "so the order of the checks matters: most important rule first",
         "the final else runs only if nothing above was true"
       ],
-      "interval_days": 1,
-      "due_date": "2026-11-30",
+      "interval_days": 2,
+      "due_date": "2026-12-03",
       "history": [
         {
           "date": "2026-11-27",
@@ -405,6 +417,10 @@
         {
           "date": "2026-11-29",
           "result": "wrong"
+        },
+        {
+          "date": "2026-12-01",
+          "result": "correct"
         }
       ]
     },
@@ -417,8 +433,8 @@
         "keep the sentence order: amount, then more than, then limit",
         "test it with real numbers: 1000 vs limit 50000 should be false"
       ],
-      "interval_days": 2,
-      "due_date": "2026-11-30",
+      "interval_days": 4,
+      "due_date": "2026-12-05",
       "history": [
         {
           "date": "2026-11-27",
@@ -426,6 +442,10 @@
         },
         {
           "date": "2026-11-28",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-01",
           "result": "correct"
         }
       ]
@@ -499,10 +519,14 @@
         "they care about capitals: lisbon is not Lisbon"
       ],
       "interval_days": 1,
-      "due_date": "2026-11-30",
+      "due_date": "2026-12-02",
       "history": [
         {
           "date": "2026-11-29",
+          "result": "wrong"
+        },
+        {
+          "date": "2026-12-01",
           "result": "wrong"
         }
       ]
@@ -551,9 +575,14 @@
         "more than means strictly bigger, so >",
         "with >= an amount exactly equal to the limit would also count: a boundary value bug"
       ],
-      "interval_days": 1,
-      "due_date": "2026-11-29",
-      "history": []
+      "interval_days": 2,
+      "due_date": "2026-12-03",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "result": "correct"
+        }
+      ]
     },
     {
       "id": "m05-001",
@@ -642,6 +671,44 @@
       ],
       "interval_days": 1,
       "due_date": "2026-12-01",
+      "history": []
+    },
+    {
+      "id": "m05-008",
+      "module": "m05_git_basics",
+      "question": "What does git commit do, where is the result saved, and which command sends it to GitHub?",
+      "expected_answer": [
+        "saves a snapshot of what is staged (on the tray)",
+        "it is saved only on your laptop, in the local history",
+        "git push sends it to GitHub (git pull goes the other way)"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-02",
+      "history": []
+    },
+    {
+      "id": "m05-009",
+      "module": "m05_git_basics",
+      "question": "You edit recipe.java, run git add, then git diff. Does it show the change, and why?",
+      "expected_answer": [
+        "it shows nothing",
+        "after git add the change is on the tray (staging), and git diff shows only changes still on the table (not staged)"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-02",
+      "history": []
+    },
+    {
+      "id": "m05-010",
+      "module": "m05_git_basics",
+      "question": "The .gitignore has the rule notes.txt. Is notes.txt.old ignored, and why?",
+      "expected_answer": [
+        "no, it is not ignored",
+        "the rule is an exact name: the text must be exactly the same, like equals",
+        "rules match the start (a folder), the end (a file type) or the exact name"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-02",
       "history": []
     }
   ]
