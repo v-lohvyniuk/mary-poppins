@@ -23,11 +23,14 @@ Every automated test is built from methods: `login(user, pin)`, `openTransferScr
    - Example idea: a cooking app. `static int minutesForEggs(int eggs)` (3 minutes + 1 per egg) and `static boolean isBoiling(int degrees)`. Ask her to point at "what comes out", "the name" and "what goes in" before showing the body.
    - The starter `FeeRules.java` has a written example (`wholeEuros`) with the parts labelled. Point at it.
    - Link to her old struggle (kindly): the box after `return` is what comes out, not a fixed `true` (m03-004).
+   - Picture: `m06_method_header.svg` (picture skill). Show it before the snippet, and ask her to name the four parts out loud. Show it again for any "has no method …" test message.
 2. **Calling a method: the values go in by position**: `minutesForEggs(4)` runs the method with `eggs = 4` and *becomes* the number it hands back, so you can store it (`int m = minutesForEggs(4);`) or use it right away (`minutesForEggs(4) + 2`). A method can call another method in the same class: write a rule once, use it everywhere. **The names in the brackets don't matter to the caller, only the order.** `pricePerPerson(int total, int people)` called as `pricePerPerson(4, 100)` gives total = 4 and people = 100. Wrong, and Java won't complain (both are `int`).
    - Example idea: `static int totalMinutes(int eggs) { return minutesForEggs(eggs) + 2; }` (2 minutes to peel). Then the order trap with `pricePerPerson`. Ask: "what's in `total`?".
    - Tie to her m04 struggle "input vs fixed text": a parameter is the box the caller fills, a new value each time. A literal in quotes is the same every time.
+   - Picture (draw it, no ready-made one): the call `pricePerPerson(4, 100)` on top, the header `pricePerPerson(int total, int people)` below, two arrows going straight down by position: 4 → total, 100 → people. Ask: "is that what the caller meant?"
 3. **`void`: a method that does something but hands nothing back**: `static void announce(String dish) { System.out.println("Dinner: " + dish); }`. `void` means "nothing comes out", so there's no `return value;` and you can't store its result. **Printing is not handing back**: `println` shows a line to a *person*. `return` gives a value to the *code that called it*, so a test can check it. Most methods in test code hand back. `void` is for actions: log a line, click a button.
    - Example idea: `announce("soup")` prints `Dinner: soup`, vs `static String menuLine(String dish)` that hands back `"Today: " + dish` and prints nothing. Ask: "which one can you put in a box? which one can a test check?".
+   - Picture (draw it, no ready-made one): two methods side by side. `announce` has an arrow out to a "console / a person reads it" box. `menuLine` has an arrow back to a "the caller's box" box that a test checks. One question: "which arrow can a test follow?"
 
 ## Exercise
 **Files she edits** (in `exercises/src/main/java/com/merrypoppins/m06_methods/`):

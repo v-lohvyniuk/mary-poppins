@@ -16,7 +16,9 @@
       "Bash(git show *)",
       "Bash(ls *)",
       "Bash(pwd)",
-      "Bash(date *)"
+      "Bash(date *)",
+      "mcp__visualize__read_me",
+      "mcp__visualize__show_widget"
     ],
     "deny": [
       "Edit(/exercises/src/main/**)",

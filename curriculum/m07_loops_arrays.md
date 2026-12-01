@@ -23,14 +23,18 @@ Test code is full of lists: all the rows in a transaction table, all the statuse
 ## Key concepts
 1. **An array is a numbered list, numbered from 0**: `int[] steps = {4200, 8100, 600};` is three `int`s in one box. `steps[0]` is the first (4200), `steps[2]` is the last. `steps.length` is how many (3): **no `()`** for arrays (Strings have `length()`, arrays have `length`). The last one is always `steps[steps.length - 1]`. Asking for `steps[3]` crashes: "Index 3 out of bounds for length 3".
    - Example idea: a fitness app, steps walked on 3 days. Ask: what is `steps[1]`? What is `steps.length`? Why is `steps[3]` a crash? What if there are 7 days: which index is the last one?
+   - Picture: `m07_array_indexes.svg` (picture skill). Show it with the example. Show it again for any "Index N out of bounds" message.
 2. **The classic `for` loop**: `for (int i = 0; i < steps.length; i++) { … steps[i] … }`. Three parts: **start** (`i = 0`), **keep going while** (`i < length`), **after each round** (`i++` = add 1 to i). Use it to keep a running total: create the box **before** the loop, update the **same box** inside it (`total = total + steps[i];`, the m02 direction of `=`). **Off-by-one**: start at 1 → you skip the first item. `<=` instead of `<` → you run one too far and crash.
    - Example idea: total steps over the week. Trace it on paper with her: i = 0, 1, 2, and what's in `total` after each round. Then ask: what changes if it says `i = 1`? If it says `i <= steps.length`?
+   - Picture: `m07_loop_tracer.html` (interactive, picture skill). Instead of the paper trace: she presses *Next round* and says what `total` will be **before** she presses. Then she switches to `i = 1`, then to `<=`, and says what went wrong each time. Use it again for any off-by-one test failure.
+   - If she slips on `total = total + …` (which box changes), show `m02_assignment_direction.svg`.
 3. **for-each and `while`**: for-each reads every item without an index: `for (int day : steps) { … day … }`. Use it when you only need the values ("for every day in steps"). `while (condition) { … }` repeats as long as the condition is true. Use it when you don't know beforehand how many rounds. Something inside **must change** the condition, or the loop never stops. (In the tests that shows as "timed out after 2 seconds".)
    - Example idea: for-each: count the days with more than 8000 steps. While: a plant 10 cm tall grows 3 cm a week. How many weeks until it's at least 20 cm? (Trace: 10 → 13 → 16 → 19 → 22, so 4 weeks.)
    - Re-use m04: comparing Strings inside a loop is still `equals`, never `==`.
 4. **Scope: a box lives inside its `{}`**: a box created inside the loop's `{}` is created **fresh every round** and **doesn't exist after the loop**. So a running total, a "largest so far", or a counter must be created **before** the loop. The same goes for `i`: it exists only inside the `for`. `return` inside a loop ends the whole method at once (m06 concept 1). Useful for "find the first one".
    - Example idea: show `for (…) { int total = 0; total = total + steps[i]; } return total;` and ask her to predict the compiler's answer ("cannot find symbol" at the return line). Then: where should `total` be born?
    - For "largest": start with the first value, `int best = steps[0];`, not with 0. (What if every value is negative, like temperatures in winter?)
+   - Picture (draw it, no ready-made one): nested boxes. The method's `{}` holds `total`, and inside it the loop's `{}` holds `i` and a box created inside the loop. The `return` line sits outside the loop box. Ask: "which boxes can the return line see?"
 
 ## Exercise
 **Files she edits** (in `exercises/src/main/java/com/merrypoppins/m07_loops_arrays/`):

@@ -2,7 +2,7 @@
 name: lesson
 description: Teach the next concept from the learner's current curriculum module in small ELI5 chunks with manual-QA analogies and teach-back. Use after the quiz when there is new material, or when she asks to learn the next thing.
 argument-hint: "[module-id or concept]"
-allowed-tools: Read Glob Grep Bash(python scripts/add_card.py *)
+allowed-tools: Read Glob Grep Bash(python scripts/add_card.py *) mcp__visualize__read_me mcp__visualize__show_widget
 ---
 
 # Lesson: teach the next concept
@@ -19,11 +19,12 @@ Loop for one concept only:
 1. **Hook**: one line connecting it to manual testing (use the module's *Manual-QA bridge* or CLAUDE.md's table).
 2. **Explain**: ≤ ~6 short lines, ELI5, no jargon without explanation.
 3. **Example**: at most one tiny snippet (≤ 8 lines) in a **different domain than the exercise**. Nothing copyable into her exercise.
+   - **Picture**: if the concept has a **Picture** line in the curriculum, or a ready-made picture in the `picture` skill, show it here (follow the `picture` skill). Snippet or picture first, whichever the curriculum says. Never both in one message if that makes it long.
 4. **Check**: one small question. A prediction ("what will this print?") or "spot the bug" works best.
 5. **Teach-back**: "Can you explain <concept> in your own words, like you'd explain it to a junior manual tester?"
    - right → one line on what was right, then go on.
    - partly → name the right part, fix the missing part in ≤ 2 sentences, ask again briefly.
-   - wrong → **re-explain differently**: new analogy, smaller example, simpler words. Not longer.
+   - wrong → **re-explain differently**: new analogy, smaller example, simpler words. Not longer. If a picture exists for this idea and she hasn't seen it yet, this is the moment for it.
    - 3 misses → stop. Short recap, note it as a struggle, move on or end the topic for today.
 
 6. **Card**: when the concept is accepted, add 1 card. Use the curriculum's *Starter cards* if present:

@@ -1,0 +1,78 @@
+<h2 class="sr-only">Git's three places: move one file between the working folder, the staging area and the history, and watch the git status --short code change.</h2>
+<style>
+.gp-zones{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 14px}
+.gp-zone{border:0.5px solid var(--border-strong);border-radius:12px;padding:12px;min-height:118px}
+.gp-zone h3{margin:0 0 2px;font-size:14px;font-weight:500}
+.gp-cmd{font-size:12px;color:var(--text-secondary);font-family:var(--font-mono)}
+.gp-card{margin-top:10px;border-radius:8px;padding:8px 10px;font-family:var(--font-mono);font-size:13px;background:var(--bg-neutral);border:0.5px solid var(--border)}
+.gp-empty{margin-top:10px;font-size:12px;color:var(--text-muted)}
+.gp-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.gp-btns button{font:inherit;font-size:13px;padding:6px 12px;border-radius:var(--radius);border:0.5px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary);cursor:pointer}
+.gp-btns button:disabled{opacity:.4;cursor:default}
+.gp-status{border:0.5px solid var(--border-strong);border-radius:12px;padding:12px 14px}
+.gp-code{font-family:var(--font-mono);font-size:20px;white-space:pre}
+.gp-x{color:var(--text-success)}
+.gp-y{color:var(--text-warning)}
+.gp-note{font-size:13px;color:var(--text-secondary);margin-top:6px;line-height:1.6}
+</style>
+<div class="gp-zones">
+  <div class="gp-zone"><h3 class="gp-y">Working folder</h3><div class="gp-cmd">your editor</div><div id="gp-w"></div></div>
+  <div class="gp-zone"><h3 class="gp-x">Staging area</h3><div class="gp-cmd">git add</div><div id="gp-s"></div></div>
+  <div class="gp-zone"><h3>History</h3><div class="gp-cmd">git commit</div><div id="gp-h"></div></div>
+</div>
+<div class="gp-btns">
+  <button id="gp-edit" onclick="gpEdit()">Edit the file</button>
+  <button id="gp-add" onclick="gpAdd()">git add</button>
+  <button id="gp-commit" onclick="gpCommit()">git commit</button>
+  <button onclick="gpReset(false)">Start: new file</button>
+  <button onclick="gpReset(true)">Start: saved file</button>
+</div>
+<div class="gp-status">
+  <div class="gp-cmd">git status --short</div>
+  <div class="gp-code" id="gp-code"></div>
+  <div class="gp-note">1st letter: <span class="gp-x">staging area</span> compared with history. 2nd letter: <span class="gp-y">working folder</span> compared with the staging area.</div>
+  <div class="gp-note" id="gp-meaning"></div>
+</div>
+<script>
+var gp = {w: 1, s: null, h: null};
+var gpMeaning = {
+  "??": "A new file. Git doesn't track it yet.",
+  "A ": "A new file in the staging area, ready to commit.",
+  "AM": "A new file was added, then changed again. The tray has the old version, the folder has a newer one.",
+  "M ": "Changed and added. Ready to commit.",
+  " M": "Changed in the folder, not added yet.",
+  "MM": "Added, then changed AGAIN. Two different versions: one in the tray, a newer one in the folder.",
+  "": "Nothing to show: all three places have the same version."
+};
+function gpCard(v) {
+  return v === null ? '<div class="gp-empty">empty</div>' : '<div class="gp-card">Wallet.java v' + v + '</div>';
+}
+function gpCodeNow() {
+  if (gp.s === null && gp.h === null) return "??";
+  var x = gp.s !== gp.h ? (gp.h === null ? "A" : "M") : " ";
+  var y = gp.w !== gp.s ? "M" : " ";
+  return (x + y).trim() === "" ? "" : x + y;
+}
+function gpDraw() {
+  document.getElementById("gp-w").innerHTML = gpCard(gp.w);
+  document.getElementById("gp-s").innerHTML = gpCard(gp.s);
+  document.getElementById("gp-h").innerHTML = gpCard(gp.h);
+  var c = gpCodeNow();
+  var codeEl = document.getElementById("gp-code");
+  if (c === "") {
+    codeEl.textContent = "(empty)";
+  } else if (c === "??") {
+    codeEl.innerHTML = "?? Wallet.java";
+  } else {
+    codeEl.innerHTML = '<span class="gp-x">' + (c[0] === " " ? "&nbsp;" : c[0]) + '</span><span class="gp-y">' + (c[1] === " " ? "&nbsp;" : c[1]) + "</span> Wallet.java";
+  }
+  document.getElementById("gp-meaning").textContent = gpMeaning[c];
+  document.getElementById("gp-add").disabled = gp.w === gp.s;
+  document.getElementById("gp-commit").disabled = gp.s === null || gp.s === gp.h;
+}
+function gpEdit() { gp.w = gp.w + 1; gpDraw(); }
+function gpAdd() { gp.s = gp.w; gpDraw(); }
+function gpCommit() { gp.h = gp.s; gpDraw(); }
+function gpReset(saved) { gp = saved ? {w: 1, s: 1, h: 1} : {w: 1, s: null, h: null}; gpDraw(); }
+gpDraw();
+</script>

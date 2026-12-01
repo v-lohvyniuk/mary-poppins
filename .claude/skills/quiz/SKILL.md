@@ -1,7 +1,7 @@
 ---
 name: quiz
 description: Run the spaced-repetition quiz on cards that are due today. Use at the start of every tutoring session, or when the learner asks to practise or review old topics.
-allowed-tools: Read Bash(python scripts/due_cards.py *) Bash(python scripts/update_card.py *)
+allowed-tools: Read Bash(python scripts/due_cards.py *) Bash(python scripts/update_card.py *) mcp__visualize__read_me mcp__visualize__show_widget
 ---
 
 # Spaced-repetition quiz

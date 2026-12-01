@@ -1,0 +1,92 @@
+<h2 class="sr-only">Loop tracer: step through a for loop that adds up steps per day, round by round, and see what an off-by-one start or condition does.</h2>
+<style>
+.lt-code{font-family:var(--font-mono);font-size:13px;line-height:1.8;background:var(--bg-neutral);border-radius:8px;padding:10px 14px;margin:6px 0 12px;white-space:pre}
+.lt-cells{display:flex;gap:8px;margin-bottom:12px}
+.lt-cell{flex:1;text-align:center;border:0.5px solid var(--border-strong);border-radius:8px;padding:8px 0}
+.lt-cell b{display:block;font-weight:500;font-size:15px}
+.lt-cell span{font-size:12px;color:var(--text-secondary);font-family:var(--font-mono)}
+.lt-cell.on{border-color:var(--border-accent);background:var(--bg-accent)}
+.lt-cell.ghost{border-style:dashed;border-color:var(--border-danger);color:var(--text-danger)}
+.lt-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-size:13px;color:var(--text-secondary)}
+.lt-row button,.lt-row select{font:inherit;font-size:13px;padding:6px 10px;border-radius:var(--radius);border:0.5px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary)}
+.lt-row button{cursor:pointer}
+.lt-row button:disabled{opacity:.4;cursor:default}
+table.lt{border-collapse:collapse;width:100%;font-size:13px}
+table.lt th,table.lt td{text-align:left;padding:5px 8px;border-bottom:0.5px solid var(--border)}
+table.lt th{font-weight:500}
+.lt-msg{margin-top:10px;font-size:14px;line-height:1.6}
+.lt-bad{color:var(--text-danger)}
+.lt-good{color:var(--text-success)}
+</style>
+<div class="lt-row">
+  <span>Start at</span>
+  <select id="lt-start" onchange="ltReset()"><option value="0">i = 0</option><option value="1">i = 1</option></select>
+  <span>keep going while</span>
+  <select id="lt-cond" onchange="ltReset()"><option value="lt">i &lt; steps.length</option><option value="le">i &lt;= steps.length</option></select>
+</div>
+<div class="lt-code" id="lt-code"></div>
+<div class="lt-cells" id="lt-cells"></div>
+<div class="lt-row">
+  <button id="lt-next" onclick="ltNext()">Next round</button>
+  <button onclick="ltReset()">Start over</button>
+</div>
+<table class="lt"><thead><tr><th>Round</th><th>i</th><th>steps[i]</th><th>total after the round</th></tr></thead><tbody id="lt-rows"></tbody></table>
+<div class="lt-msg" id="lt-msg"></div>
+<script>
+var LT_STEPS = [4200, 8100, 600];
+var lt = {};
+function ltReset() {
+  var start = parseInt(document.getElementById("lt-start").value, 10);
+  var cond = document.getElementById("lt-cond").value;
+  lt = {i: start, total: 0, round: 0, done: false, cond: cond, start: start};
+  document.getElementById("lt-code").textContent =
+    "int total = 0;\nfor (int i = " + start + "; i " + (cond === "lt" ? "<" : "<=") + " steps.length; i++) {\n    total = total + steps[i];\n}";
+  document.getElementById("lt-rows").innerHTML = "";
+  document.getElementById("lt-msg").innerHTML = "Before the loop: <b>total</b> is 0 and <b>i</b> is " + start + ". Press Next round.";
+  ltDraw();
+}
+function ltDraw() {
+  var html = "";
+  for (var k = 0; k <= LT_STEPS.length; k++) {
+    if (k < LT_STEPS.length) {
+      html += '<div class="lt-cell' + (!lt.done && lt.i === k ? " on" : "") + '"><b>' + LT_STEPS[k] + "</b><span>steps[" + k + "]</span></div>";
+    } else {
+      html += '<div class="lt-cell ghost' + (!lt.done && lt.i === k ? " on" : "") + '"><b>?</b><span>steps[' + k + "]</span></div>";
+    }
+  }
+  document.getElementById("lt-cells").innerHTML = html;
+  document.getElementById("lt-next").disabled = lt.done;
+}
+function ltNext() {
+  if (lt.done) return;
+  var keepGoing = lt.cond === "lt" ? lt.i < LT_STEPS.length : lt.i <= LT_STEPS.length;
+  var msg = document.getElementById("lt-msg");
+  if (!keepGoing) {
+    lt.done = true;
+    var expected = LT_STEPS.reduce(function (a, b) { return a + b; }, 0);
+    if (lt.total === expected) {
+      msg.innerHTML = '<span class="lt-good">i is ' + lt.i + ", the condition is false, so the loop stops. total = " + lt.total + ", every day counted.</span>";
+    } else {
+      msg.innerHTML = '<span class="lt-bad">The loop stops with total = ' + lt.total + ", but all three days add up to " + expected + ". The first day, steps[0], was skipped: i started at 1.</span>";
+    }
+    ltDraw();
+    return;
+  }
+  if (lt.i >= LT_STEPS.length) {
+    lt.done = true;
+    msg.innerHTML = '<span class="lt-bad">Crash! i is ' + lt.i + ", and " + lt.i + " &lt;= 3 is still true, so the loop asks for steps[" + lt.i + "]. There is no box number " + lt.i + ": Index " + lt.i + " out of bounds for length " + LT_STEPS.length + ".</span>";
+    ltDraw();
+    return;
+  }
+  lt.round = lt.round + 1;
+  var before = lt.total;
+  lt.total = lt.total + LT_STEPS[lt.i];
+  var row = document.createElement("tr");
+  row.innerHTML = "<td>" + lt.round + "</td><td>" + lt.i + "</td><td>" + LT_STEPS[lt.i] + "</td><td>" + before + " + " + LT_STEPS[lt.i] + " = <b>" + lt.total + "</b></td>";
+  document.getElementById("lt-rows").appendChild(row);
+  msg.textContent = "Round " + lt.round + ": total gets " + LT_STEPS[lt.i] + " added (the SAME box, updated). Then i++ makes i " + (lt.i + 1) + ".";
+  lt.i = lt.i + 1;
+  ltDraw();
+}
+ltReset();
+</script>

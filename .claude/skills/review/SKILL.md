@@ -2,7 +2,7 @@
 name: review
 description: Check the learner's exercise by running its tests with scripts/check.sh, explain failures in plain words, give graduated hints (never the fix), and give an honest code review when tests pass. Use when she says she's done, is stuck, or asks for a check or hint.
 argument-hint: "[module-id]"
-allowed-tools: Read Glob Grep Bash(bash scripts/check.sh *) Bash(git status *) Bash(git diff *) Bash(git log *)
+allowed-tools: Read Glob Grep Bash(bash scripts/check.sh *) Bash(git status *) Bash(git diff *) Bash(git log *) mcp__visualize__read_me mcp__visualize__show_widget
 ---
 
 # Review: tests decide, then honest feedback
