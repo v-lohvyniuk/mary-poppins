@@ -212,8 +212,8 @@
         "double: numbers with decimals (4.50)",
         "boolean: only true or false (yes/no)"
       ],
-      "interval_days": 4,
-      "due_date": "2026-11-30",
+      "interval_days": 8,
+      "due_date": "2026-12-10",
       "history": [
         {
           "date": "2026-11-24",
@@ -221,6 +221,10 @@
         },
         {
           "date": "2026-11-26",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-02",
           "result": "correct"
         }
       ]
@@ -233,8 +237,8 @@
         "you are putting a decimal into a whole-number box",
         "Java will not throw the decimals away silently: use double (or change the calculation)"
       ],
-      "interval_days": 4,
-      "due_date": "2026-11-30",
+      "interval_days": 8,
+      "due_date": "2026-12-10",
       "history": [
         {
           "date": "2026-11-24",
@@ -242,6 +246,10 @@
         },
         {
           "date": "2026-11-26",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-02",
           "result": "correct"
         }
       ]
@@ -254,8 +262,8 @@
         "= is not equals: it puts the value on the right INTO the box on the left",
         "only cups changed; plates keeps its value"
       ],
-      "interval_days": 4,
-      "due_date": "2026-12-01",
+      "interval_days": 8,
+      "due_date": "2026-12-10",
       "history": [
         {
           "date": "2026-11-24",
@@ -267,6 +275,10 @@
         },
         {
           "date": "2026-11-27",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-02",
           "result": "correct"
         }
       ]
@@ -479,11 +491,15 @@
         "Total: 23 (left to right: text + 2 is text, then + 3)",
         "put the maths in parentheses: \"Total: \" + (2 + 3)"
       ],
-      "interval_days": 2,
-      "due_date": "2026-11-30",
+      "interval_days": 4,
+      "due_date": "2026-12-06",
       "history": [
         {
           "date": "2026-11-28",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-02",
           "result": "correct"
         }
       ]
@@ -593,9 +609,14 @@
         "ls -a lists all files, also hidden ones that start with a dot",
         "cd .. goes one folder up (with a space after cd)"
       ],
-      "interval_days": 1,
-      "due_date": "2026-11-30",
-      "history": []
+      "interval_days": 2,
+      "due_date": "2026-12-04",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "result": "correct"
+        }
+      ]
     },
     {
       "id": "m05-002",
@@ -607,8 +628,13 @@
         "history: git commit saves everything staged as one snapshot"
       ],
       "interval_days": 1,
-      "due_date": "2026-11-30",
-      "history": []
+      "due_date": "2026-12-03",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "result": "wrong"
+        }
+      ]
     },
     {
       "id": "m05-003",
@@ -620,8 +646,13 @@
         "the newest edit is not staged yet: git add again before commit"
       ],
       "interval_days": 1,
-      "due_date": "2026-11-30",
-      "history": []
+      "due_date": "2026-12-03",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "result": "wrong"
+        }
+      ]
     },
     {
       "id": "m05-004",
@@ -709,6 +740,45 @@
       ],
       "interval_days": 1,
       "due_date": "2026-12-02",
+      "history": []
+    },
+    {
+      "id": "m05-011",
+      "module": "m05_git_basics",
+      "question": "git status says: Your branch is ahead of origin/main by 1 commit, and behind by 2. What does each part mean, and in which order do you run the commands?",
+      "expected_answer": [
+        "ahead: you have commits GitHub does not have yet (push sends them)",
+        "behind: GitHub has commits you do not have yet (pull brings them)",
+        "safe order: commit, then pull, then push"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-03",
+      "history": []
+    },
+    {
+      "id": "m05-012",
+      "module": "m05_git_basics",
+      "question": "You edit a saved file and press Save in the editor, twice, with no git add. Where are the changes, and what code does git status --short show?",
+      "expected_answer": [
+        "saving in the editor only changes the working folder (the table)",
+        "the code is a space then M: changed, not staged; the tray stays empty",
+        "MM needs a git add BETWEEN two edits"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-03",
+      "history": []
+    },
+    {
+      "id": "m04-006",
+      "module": "m04_strings",
+      "question": "You must check that a file name is exactly .env. Why not contains or ==, and what do you use?",
+      "expected_answer": [
+        "contains finds the text anywhere, so .env.example would also match",
+        "== checks the very same object, not the same letters; text from outside fails",
+        "equals checks the same letters, exactly"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-03",
       "history": []
     }
   ]

@@ -1,9 +1,9 @@
 # Learning progress
 
 **Current module:** m05_git_basics
-**Current step:** m05 concepts 1-2 done; concept 3 done except the `git diff` why; concept 4 (`.gitignore`) taught, teach-back not done; StatusLines done (16/32 when last checked on 11-30); GitCounter, IgnoreRules, PushCheck not started
-**Next session starts with:** quiz (13 cards left from 12-01, plus m04-003 and new m05-008 to 010), then `git diff` revisit and `.gitignore` teach-back, then concept 5 (push/pull)
-**Sessions so far:** 11
+**Current step:** all 5 m05 concepts taught (concept 3's `git diff` why still open; `.gitignore` and push/pull teach-backs accepted 12-02). StatusLines + IgnoreRules pass (21/32). GitCounter: she worked out the story 1 → 3 → 0 → 4 for (1, 2, true, 4) in words, no code yet. PushCheck not started. Practical steps 1–4 not done.
+**Next session starts with:** quiz (13+ due cards, incl. m05-002, m05-003, new m05-011/012), then a live `MM` build in her own repo (edit → add → edit) with the `git diff` why, then GitCounter code (recap the 1 → 3 → 0 → 4 steps first), then PushCheck
+**Sessions so far:** 12
 
 ---
 
@@ -11,6 +11,8 @@
 <!-- The tutor adds items here for the lead to look at. Newest first.
      Format: - [ ] YYYY-MM-DD · module · what to look at · why (file/line if relevant)
      The reviewer ticks [x] or deletes items once handled. -->
+- [ ] 2026-12-02 · m05_git_basics · `MM` order failed 3 times again (quiz m05-003: "git add and git commit"; teach-back: "create > save > change > save" with no `git add` between; "edit twice, no add" → "I add a file to GitHub"). She read `MM` correctly in the interactive picture, and her three-places quiz answer (m05-002) mixed in GitHub/push ("file, local laptop, remote"). The editor "save" vs `git add` and laptop vs GitHub seem to blur. Tutor stopped and suggested a live build in her own repo next session; a human walkthrough may help more.
+- [ ] 2026-12-02 · m04_strings / m05 · exact text compare: in IgnoreRules she went `contentEquals` → `contains` (broke `.env.example`) → `==` (tests passed!) → `equals` after level-2 hints. Her why: "== for objects, equals for strings" (partly). Note: IgnoreRulesTest cannot catch `path == ".env"` because the test uses a literal; consider a test with a built String (e.g. `new String(".env")` or concatenation).
 - [ ] 2026-12-01 · m05_git_basics · `git diff` after `git add`: not accepted after 3 tries. Predicted the change still shows, then said it stays "on the table" after `git add`. In a live try she reported the right before/after diff, but the why was again just "on table". Same letters → places → actions gap as the 11-29 note.
 - [ ] 2026-12-01 · m05_git_basics · she staged a `// practice` comment at the top of IgnoreRules.java (a live demo, at the tutor's request). It will be in the Session 11 commit unless she removes it. Not her exercise work.
 - [ ] 2026-11-30 · m05_git_basics · test gap in StatusLinesTest: her first hasUnstagedChanges used `contains(" M") || contains("MM") || contains("AM")` and all StatusLines tests passed. It wrongly returns true for `A  Main.java` (the space + M before the file name). Tutor raised it in review; she named the fix (startsWith) herself and applied it. Consider adding that case.
@@ -49,15 +51,24 @@
 | 2026-11-27 | m03_conditions | else-if chain: only ONE branch runs (the first true one) | quiz m03-006: "three branches" run. 11-28: "to the first true condition" ✅, but "don't know" why order matters. 11-29: "one branch" ✅, why-order still vague ("logic and rules"); 3rd wrong. Re-explained with bank triage (stolen card checked after "small amount"). 12-01: "one branch" ✅, why vague at first; after a child/senior ticket example she gave the fix ("age > 60 first"); graded correct | m03-006 | improving |
 | 2026-11-27 | m04_strings | parameter (input box, changes per test) vs fixed text to search for | mentionsRefund: searched for the example text, then for `description` itself, then the full example sentence, before "refund". 11-29: quiz m04-004 correct ("search in text, search for in quotes") | m04-004 | improving |
 | 2026-11-29 | m04_strings | startsWith/contains return a boolean; capitals trap | quiz m04-003: got beginning vs anywhere, missed "boolean" and the capitals trap; seemed to read the placeholder "x" as a literal small letter. 11-30: named startsWith + boolean correctly before the exercise, but used `contains` in hasUnstagedChanges (false positive); named the fix herself after level 1 nudges. Card not quizzed. 12-01: beginning/anywhere and capitals trap right, but said they "give back rows" instead of a boolean (wrong) | m04-003, m05-006 | improving |
-| 2026-11-29 | m05_git_basics | reading `git status --short` codes (1st letter = staging, 2nd = working folder) | 3 misses on `MM`: read the example list as one sequence, then "add, commit", then "git status" as the second edit. Recipe-card version of the same question was right. 11-30: two-column table (tray / table) plus email-attachment analogy worked. First said commit saves the table edit (reversed), then right; teach-back accepted. `AM` missed twice (said ` M`, empty tray), then right with reasons | m05-003, m05-004, m05-005, m05-007 | improving |
+| 2026-11-29 | m05_git_basics | reading `git status --short` codes (1st letter = staging, 2nd = working folder) | 3 misses on `MM`: read the example list as one sequence, then "add, commit", then "git status" as the second edit. Recipe-card version of the same question was right. 11-30: two-column table (tray / table) plus email-attachment analogy worked. First said commit saves the table edit (reversed), then right; teach-back accepted. `AM` missed twice (said ` M`, empty tray), then right with reasons. 12-02: quiz m05-002 wrong (three places = "file, laptop, remote"), m05-003 wrong ("add, commit"); read `MM` right in the picture, but the ORDER (edit → add → edit) failed 3 times; editor save vs `git add` blur | m05-002, m05-003, m05-004, m05-005, m05-007, m05-012 | open |
 | 2026-12-01 | m05_git_basics | `git diff` shows only what is still on the table (after `git add`: nothing) | 3 misses on the why; right before/after observations in her own repo | m05-009 | open |
-| 2026-12-01 | m05_git_basics | commit (laptop) vs push (GitHub); pull vs push direction | said a commit "sends to repository", then `git pull` sends to GitHub; right after the door analogy | m05-008 | improving |
-| 2026-12-01 | m05_git_basics | `.gitignore` exact-name rule | said `notes.txt.old` is ignored by `notes.txt`; then, after a side-by-side compare, said the text is not the same | m05-010 | improving |
+| 2026-12-01 | m05_git_basics | commit (laptop) vs push (GitHub); pull vs push direction | said a commit "sends to repository", then `git pull` sends to GitHub; right after the door analogy. 12-02: push/pull/ahead/behind teach-back accepted ("push sends changes", reminded: commits only) | m05-008, m05-011 | improving |
+| 2026-12-01 | m05_git_basics | `.gitignore` exact-name rule | said `notes.txt.old` is ignored by `notes.txt`; then, after a side-by-side compare, said the text is not the same. 12-02: `notes.txt.old` right on first try; sorted all 5 IgnoreRules rules right; but used `contains` for the exact name in code | m05-010 | improving |
+| 2026-12-02 | m04_strings | exact text compare: `equals` (same letters), not `==`, `contains` or `contentEquals` | IgnoreRules: `contentEquals` → `contains` → `==` → `equals` with level-2 hints; why: "== for objects, equals for strings" (partly) | m04-006 | open |
 
 ---
 
 ## Session log (newest first)
 <!-- /wrap-up inserts each new session directly BELOW this line. Do not reorder. -->
+
+### Session 12 · 2026-12-02 · 106 min · m05_git_basics
+- **Covered:** quiz; three places revisit with the interactive picture; `.gitignore` teach-back; concept 5 push/pull/ahead/behind; IgnoreRules exercise + review (equals, line breaks); GitCounter story worked out in words (1 → 3 → 0 → 4)
+- **Teach-back:** `MM` order (edit → add → edit) ❌ (3 misses, recap given); `.gitignore` first try ✅ (+ exact-name check ✅); push/pull/ahead/behind first try ✅ (nuance: push sends commits); `equals` vs `==` 🔁 partly
+- **Quiz:** 5/7 correct (m05-002, m05-003 wrong)
+- **Exercise:** in progress, 21/32 (StatusLines + IgnoreRules pass; GitCounter and PushCheck not coded) · highest hint level: 2
+- **Mood / energy:** focused, chose to continue past 75 and 100 min; short answers and a ~25 min gap near the end; tired by the end
+- **Next:** quiz, then a live `MM` build in her own repo with the `git diff` why, then GitCounter code (recap 1 → 3 → 0 → 4), then PushCheck
 ### Session 11 · 2026-12-01 · 96 min incl. ~10 min break (17:01–18:37) · m05_git_basics
 - **Covered:** she pulled m06/m07 from GitHub herself (merge, no conflict); quiz; concept 3 (commit, `git log`, messages, `git diff`); concept 4 (`.gitignore`, three kinds of rules)
 - **Teach-back:** commit vs push: after re-explaining 🔁 · `git diff`: not yet ❌ (3 misses) · `.gitignore`: rule practice done (3 of 4 right, then the exact name after a nudge), teach-back not done

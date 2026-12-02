@@ -18,7 +18,11 @@ public class IgnoreRules {
      * Example: "target/classes/App.class" -> true,  "src/main/java/App.java" -> false
      */
     static boolean shouldIgnore(String path) {
-        // TODO: check the five rules
-        return false;
+        boolean ignore = path.startsWith("target/") || 
+            path.startsWith(".idea/") || 
+            path.endsWith(".log") || 
+            path.endsWith(".class") || 
+            path.equals(".env");
+        return ignore;
     }
 }
