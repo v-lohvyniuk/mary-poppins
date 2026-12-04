@@ -18,8 +18,18 @@ public class PushCheck {
      *   otherwise                          ->  "PUSH"
      */
     static String pushAdvice(int ahead, int behind, boolean hasUncommittedChanges) {
-        // TODO: use if / else if / else
-        return "";
+        if (hasUncommittedChanges){
+           return "COMMIT_FIRST"; 
+        }
+        else if (behind > 0){
+            return "PULL_FIRST";
+        }
+        else if (ahead <= 0){
+            return "NOTHING_TO_PUSH";
+        } else {
+            return "PUSH";
+        }
+        
     }
 
     /**

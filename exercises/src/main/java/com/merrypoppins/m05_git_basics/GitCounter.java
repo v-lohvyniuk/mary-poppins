@@ -19,9 +19,11 @@ public class GitCounter {
      */
     static int notPushedYet(int aheadAtStart, int newCommits, boolean pushed, int laterCommits) {
         int notPushed = aheadAtStart;
-        notPushed = notPushed + newCommits;// TODO 1: she makes newCommits more commits (update notPushed)
-        // TODO 2: if she pushed, nothing is waiting any more (update notPushed)
-        // TODO 3: she makes laterCommits more commits (update notPushed)
+        notPushed = notPushed + newCommits;
+        if (pushed ) {
+             notPushed = 0;
+        }
+        notPushed = notPushed + laterCommits;
         return notPushed;
     }
 }

@@ -291,8 +291,8 @@
         "= puts a value into a variable",
         "== asks whether two values are equal (gives true or false)"
       ],
-      "interval_days": 4,
-      "due_date": "2026-12-02",
+      "interval_days": 8,
+      "due_date": "2026-12-12",
       "history": [
         {
           "date": "2026-11-25",
@@ -304,6 +304,10 @@
         },
         {
           "date": "2026-11-28",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-04",
           "result": "correct"
         }
       ]
@@ -317,8 +321,8 @@
         "|| = OR: at least one must be true",
         "! = NOT: flips true and false"
       ],
-      "interval_days": 4,
-      "due_date": "2026-12-02",
+      "interval_days": 8,
+      "due_date": "2026-12-12",
       "history": [
         {
           "date": "2026-11-25",
@@ -326,6 +330,10 @@
         },
         {
           "date": "2026-11-28",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-04",
           "result": "correct"
         }
       ]
@@ -415,8 +423,8 @@
         "so the order of the checks matters: most important rule first",
         "the final else runs only if nothing above was true"
       ],
-      "interval_days": 2,
-      "due_date": "2026-12-03",
+      "interval_days": 1,
+      "due_date": "2026-12-05",
       "history": [
         {
           "date": "2026-11-27",
@@ -433,6 +441,10 @@
         {
           "date": "2026-12-01",
           "result": "correct"
+        },
+        {
+          "date": "2026-12-04",
+          "result": "wrong"
         }
       ]
     },
@@ -586,11 +598,15 @@
         "equals checks if the letters are the same",
         "text from an API or file is a different object, so == fails even when the letters match"
       ],
-      "interval_days": 2,
-      "due_date": "2026-12-02",
+      "interval_days": 4,
+      "due_date": "2026-12-08",
       "history": [
         {
           "date": "2026-11-30",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-04",
           "result": "correct"
         }
       ]
@@ -746,8 +762,13 @@
         "git push sends it to GitHub (git pull goes the other way)"
       ],
       "interval_days": 1,
-      "due_date": "2026-12-02",
-      "history": []
+      "due_date": "2026-12-05",
+      "history": [
+        {
+          "date": "2026-12-04",
+          "result": "wrong"
+        }
+      ]
     },
     {
       "id": "m05-009",
@@ -758,8 +779,13 @@
         "after git add the change is on the tray (staging), and git diff shows only changes still on the table (not staged)"
       ],
       "interval_days": 1,
-      "due_date": "2026-12-02",
-      "history": []
+      "due_date": "2026-12-05",
+      "history": [
+        {
+          "date": "2026-12-04",
+          "result": "wrong"
+        }
+      ]
     },
     {
       "id": "m05-010",
@@ -771,8 +797,13 @@
         "rules match the start (a folder), the end (a file type) or the exact name"
       ],
       "interval_days": 1,
-      "due_date": "2026-12-02",
-      "history": []
+      "due_date": "2026-12-05",
+      "history": [
+        {
+          "date": "2026-12-04",
+          "result": "wrong"
+        }
+      ]
     },
     {
       "id": "m05-011",
@@ -823,6 +854,19 @@
       ],
       "interval_days": 1,
       "due_date": "2026-12-04",
+      "history": []
+    },
+    {
+      "id": "m05-014",
+      "module": "m05_git_basics",
+      "question": "A method comment says: there are uncommitted changes -> \"COMMIT_FIRST\". Which part becomes the if condition, and which part is returned?",
+      "expected_answer": [
+        "left of the arrow is the question: it becomes the if condition",
+        "right of the arrow is the answer: return exactly that text",
+        "like a test case: precondition on the left, expected result on the right"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-05",
       "history": []
     }
   ]
