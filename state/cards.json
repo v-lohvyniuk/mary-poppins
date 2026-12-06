@@ -375,8 +375,8 @@
         "it always hands back true, whatever the values are",
         "return the box with the real answer: return ok;"
       ],
-      "interval_days": 4,
-      "due_date": "2026-12-03",
+      "interval_days": 8,
+      "due_date": "2026-12-14",
       "history": [
         {
           "date": "2026-11-26",
@@ -388,6 +388,10 @@
         },
         {
           "date": "2026-11-29",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-06",
           "result": "correct"
         }
       ]
@@ -619,11 +623,15 @@
         "more than means strictly bigger, so >",
         "with >= an amount exactly equal to the limit would also count: a boundary value bug"
       ],
-      "interval_days": 2,
-      "due_date": "2026-12-03",
+      "interval_days": 4,
+      "due_date": "2026-12-10",
       "history": [
         {
           "date": "2026-12-01",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-06",
           "result": "correct"
         }
       ]
@@ -656,10 +664,14 @@
         "history: git commit saves everything staged as one snapshot"
       ],
       "interval_days": 1,
-      "due_date": "2026-12-03",
+      "due_date": "2026-12-07",
       "history": [
         {
           "date": "2026-12-02",
+          "result": "wrong"
+        },
+        {
+          "date": "2026-12-06",
           "result": "wrong"
         }
       ]
@@ -674,10 +686,14 @@
         "the newest edit is not staged yet: git add again before commit"
       ],
       "interval_days": 1,
-      "due_date": "2026-12-03",
+      "due_date": "2026-12-07",
       "history": [
         {
           "date": "2026-12-02",
+          "result": "wrong"
+        },
+        {
+          "date": "2026-12-06",
           "result": "wrong"
         }
       ]
@@ -814,9 +830,14 @@
         "behind: GitHub has commits you do not have yet (pull brings them)",
         "safe order: commit, then pull, then push"
       ],
-      "interval_days": 1,
-      "due_date": "2026-12-03",
-      "history": []
+      "interval_days": 2,
+      "due_date": "2026-12-08",
+      "history": [
+        {
+          "date": "2026-12-06",
+          "result": "correct"
+        }
+      ]
     },
     {
       "id": "m05-012",
@@ -827,9 +848,14 @@
         "the code is a space then M: changed, not staged; the tray stays empty",
         "MM needs a git add BETWEEN two edits"
       ],
-      "interval_days": 1,
-      "due_date": "2026-12-03",
-      "history": []
+      "interval_days": 2,
+      "due_date": "2026-12-08",
+      "history": [
+        {
+          "date": "2026-12-06",
+          "result": "correct"
+        }
+      ]
     },
     {
       "id": "m04-006",
@@ -840,9 +866,14 @@
         "== checks the very same object, not the same letters; text from outside fails",
         "equals checks the same letters, exactly"
       ],
-      "interval_days": 1,
-      "due_date": "2026-12-03",
-      "history": []
+      "interval_days": 2,
+      "due_date": "2026-12-08",
+      "history": [
+        {
+          "date": "2026-12-06",
+          "result": "correct"
+        }
+      ]
     },
     {
       "id": "m05-013",
@@ -867,6 +898,32 @@
       ],
       "interval_days": 1,
       "due_date": "2026-12-05",
+      "history": []
+    },
+    {
+      "id": "m05-015",
+      "module": "m05_git_basics",
+      "question": "You are in a folder deep inside the project. What does cd .. do, and how do you check where you are now?",
+      "expected_answer": [
+        "cd .. goes up exactly ONE folder, like pressing Back once",
+        "pwd prints the folder you are in now",
+        "the project folder is merry-poppins (with a dash), not merrypoppins"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-07",
+      "history": []
+    },
+    {
+      "id": "m05-016",
+      "module": "m05_git_basics",
+      "question": "Why does plain ls not show .gitignore, but ls -a does?",
+      "expected_answer": [
+        "a name that starts with a dot is a hidden file",
+        "ls skips hidden files, ls -a shows all of them",
+        "this is a computer rule, not a Git rule"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-07",
       "history": []
     }
   ]

@@ -37,7 +37,7 @@ public class PushCheck {
      * you are ahead (at least 1 commit), you are not behind at all, and there are NO uncommitted changes.
      */
     static boolean canPushNow(int ahead, int behind, boolean hasUncommittedChanges) {
-        // TODO: combine the three rules
-        return false;
+        boolean pushNow = !hasUncommittedChanges && behind == 0 && ahead > 0;
+        return pushNow; 
     }
 }
