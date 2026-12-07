@@ -1,92 +1,108 @@
-<h2 class="sr-only">Loop tracer: step through a for loop that adds up steps per day, round by round, and see what an off-by-one start or condition does.</h2>
+<h2 class="sr-only">Loop tracer: a for loop prints a playlist round by round. Before each round you guess whether it prints a line, stops or crashes, then see the real console output.</h2>
 <style>
-.lt-code{font-family:var(--font-mono);font-size:13px;line-height:1.8;background:var(--bg-neutral);border-radius:8px;padding:10px 14px;margin:6px 0 12px;white-space:pre}
+.lt-code{font-family:var(--font-mono);font-size:13px;line-height:1.7;background:var(--bg-neutral);border-radius:8px;padding:10px 14px;margin:8px 0 12px;white-space:pre}
 .lt-cells{display:flex;gap:8px;margin-bottom:12px}
-.lt-cell{flex:1;text-align:center;border:0.5px solid var(--border-strong);border-radius:8px;padding:8px 0}
-.lt-cell b{display:block;font-weight:500;font-size:15px}
-.lt-cell span{font-size:12px;color:var(--text-secondary);font-family:var(--font-mono)}
+.lt-cell{flex:1;text-align:center;border:0.5px solid var(--border-strong);border-radius:8px;padding:8px 0;font-size:14px}
+.lt-cell span{display:block;font-size:12px;color:var(--text-secondary);font-family:var(--font-mono)}
 .lt-cell.on{border-color:var(--border-accent);background:var(--bg-accent)}
-.lt-cell.ghost{border-style:dashed;border-color:var(--border-danger);color:var(--text-danger)}
-.lt-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-size:13px;color:var(--text-secondary)}
-.lt-row button,.lt-row select{font:inherit;font-size:13px;padding:6px 10px;border-radius:var(--radius);border:0.5px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary)}
-.lt-row button{cursor:pointer}
-.lt-row button:disabled{opacity:.4;cursor:default}
-table.lt{border-collapse:collapse;width:100%;font-size:13px}
-table.lt th,table.lt td{text-align:left;padding:5px 8px;border-bottom:0.5px solid var(--border)}
-table.lt th{font-weight:500}
-.lt-msg{margin-top:10px;font-size:14px;line-height:1.6}
+.lt-cell.ghost{border-style:dashed}
+.lt-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--text-secondary)}
+.lt-console{font-family:var(--font-mono);font-size:13px;line-height:1.7;border:0.5px solid var(--border-strong);border-radius:8px;padding:10px 14px;min-height:60px;white-space:pre-wrap}
+.lt-small{font-size:13px;color:var(--text-secondary);margin:4px 0}
 .lt-bad{color:var(--text-danger)}
 .lt-good{color:var(--text-success)}
 </style>
 <div class="lt-row">
   <span>Start at</span>
-  <select id="lt-start" onchange="ltReset()"><option value="0">i = 0</option><option value="1">i = 1</option></select>
+  <select id="lt-start"><option value="0">i = 0</option><option value="1">i = 1</option></select>
   <span>keep going while</span>
-  <select id="lt-cond" onchange="ltReset()"><option value="lt">i &lt; steps.length</option><option value="le">i &lt;= steps.length</option></select>
+  <select id="lt-cond"><option value="lt">i &lt; songs.length</option><option value="le">i &lt;= songs.length</option></select>
+  <button id="lt-reset">Start over</button>
 </div>
 <div class="lt-code" id="lt-code"></div>
 <div class="lt-cells" id="lt-cells"></div>
-<div class="lt-row">
-  <button id="lt-next" onclick="ltNext()">Next round</button>
-  <button onclick="ltReset()">Start over</button>
+<div class="lt-row" id="lt-ask">
+  <span id="lt-q"></span>
+  <button data-guess="print">prints a line</button>
+  <button data-guess="stop">loop stops</button>
+  <button data-guess="crash">crash</button>
 </div>
-<table class="lt"><thead><tr><th>Round</th><th>i</th><th>steps[i]</th><th>total after the round</th></tr></thead><tbody id="lt-rows"></tbody></table>
-<div class="lt-msg" id="lt-msg"></div>
+<div class="lt-small" id="lt-verdict"></div>
+<div class="lt-small">Console</div>
+<div class="lt-console" id="lt-console"></div>
+<div class="lt-row" style="margin-top:10px"><button id="lt-why" style="display:none">Why?</button></div>
+<div class="lt-small" id="lt-whytext"></div>
 <script>
-var LT_STEPS = [4200, 8100, 600];
-var lt = {};
-function ltReset() {
-  var start = parseInt(document.getElementById("lt-start").value, 10);
-  var cond = document.getElementById("lt-cond").value;
-  lt = {i: start, total: 0, round: 0, done: false, cond: cond, start: start};
-  document.getElementById("lt-code").textContent =
-    "int total = 0;\nfor (int i = " + start + "; i " + (cond === "lt" ? "<" : "<=") + " steps.length; i++) {\n    total = total + steps[i];\n}";
-  document.getElementById("lt-rows").innerHTML = "";
-  document.getElementById("lt-msg").innerHTML = "Before the loop: <b>total</b> is 0 and <b>i</b> is " + start + ". Press Next round.";
-  ltDraw();
-}
-function ltDraw() {
-  var html = "";
-  for (var k = 0; k <= LT_STEPS.length; k++) {
-    if (k < LT_STEPS.length) {
-      html += '<div class="lt-cell' + (!lt.done && lt.i === k ? " on" : "") + '"><b>' + LT_STEPS[k] + "</b><span>steps[" + k + "]</span></div>";
-    } else {
-      html += '<div class="lt-cell ghost' + (!lt.done && lt.i === k ? " on" : "") + '"><b>?</b><span>steps[' + k + "]</span></div>";
-    }
+var LT = {
+  songs: ["Intro", "Rain", "Outro"],
+  outcome: function (i, cond, n) {
+    var keepGoing = cond === "lt" ? i < n : i <= n;
+    if (!keepGoing) return "stop";
+    if (i >= n) return "crash";
+    return "print";
+  },
+  printed: function (i, songs) { return "Track " + i + ": " + songs[i]; },
+  crashText: function (i, n) {
+    return 'Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index ' + i + " out of bounds for length " + n;
+  },
+  code: function (start, cond) {
+    return 'String[] songs = {"Intro", "Rain", "Outro"};\nfor (int i = ' + start + "; i " + (cond === "lt" ? "<" : "<=") +
+      " songs.length; i++) {\n    System.out.println(\"Track \" + i + \": \" + songs[i]);\n}";
+  },
+  why: function (start, cond, ending, n) {
+    if (ending === "crash") return "i reached " + n + ". " + n + " <= " + n + " is true, so the loop ran once more and asked for songs[" + n + "]. The last box is songs[" + (n - 1) + "]: length - 1.";
+    if (start === 1) return "The loop started at i = 1, so songs[0] was never printed. Boxes are numbered from 0.";
+    return "Every song printed once, then i reached " + n + " and " + n + " < " + n + " is false, so the loop stopped.";
+  },
+  newRun: function (start, cond) { return {i: start, start: start, cond: cond, done: false, ending: null, out: []}; },
+  step: function (run, guess) {
+    var n = LT.songs.length;
+    var actual = LT.outcome(run.i, run.cond, n);
+    if (actual === "print") { run.out.push(LT.printed(run.i, LT.songs)); run.i = run.i + 1; }
+    if (actual === "crash") { run.out.push(LT.crashText(run.i, n)); run.done = true; run.ending = "crash"; }
+    if (actual === "stop") { run.done = true; run.ending = run.start === 1 ? "skip" : "ok"; }
+    return {actual: actual, right: guess === actual};
   }
-  document.getElementById("lt-cells").innerHTML = html;
-  document.getElementById("lt-next").disabled = lt.done;
-}
-function ltNext() {
-  if (lt.done) return;
-  var keepGoing = lt.cond === "lt" ? lt.i < LT_STEPS.length : lt.i <= LT_STEPS.length;
-  var msg = document.getElementById("lt-msg");
-  if (!keepGoing) {
-    lt.done = true;
-    var expected = LT_STEPS.reduce(function (a, b) { return a + b; }, 0);
-    if (lt.total === expected) {
-      msg.innerHTML = '<span class="lt-good">i is ' + lt.i + ", the condition is false, so the loop stops. total = " + lt.total + ", every day counted.</span>";
-    } else {
-      msg.innerHTML = '<span class="lt-bad">The loop stops with total = ' + lt.total + ", but all three days add up to " + expected + ". The first day, steps[0], was skipped: i started at 1.</span>";
-    }
+};
+if (typeof document !== "undefined") {
+  var lt = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var words = {print: "prints a line", stop: "loop stops", crash: "crash"};
+  var ltReset = function () {
+    lt = LT.newRun(parseInt($("lt-start").value, 10), $("lt-cond").value);
+    $("lt-code").textContent = LT.code(lt.start, lt.cond);
+    $("lt-console").textContent = "";
+    $("lt-verdict").textContent = "";
+    $("lt-why").style.display = "none";
+    $("lt-whytext").textContent = "";
     ltDraw();
-    return;
-  }
-  if (lt.i >= LT_STEPS.length) {
-    lt.done = true;
-    msg.innerHTML = '<span class="lt-bad">Crash! i is ' + lt.i + ", and " + lt.i + " &lt;= 3 is still true, so the loop asks for steps[" + lt.i + "]. There is no box number " + lt.i + ": Index " + lt.i + " out of bounds for length " + LT_STEPS.length + ".</span>";
+  };
+  var ltDraw = function () {
+    var html = "";
+    for (var k = 0; k <= LT.songs.length; k++) {
+      var on = !lt.done && lt.i === k ? " on" : "";
+      if (k < LT.songs.length) html += '<div class="lt-cell' + on + '">' + LT.songs[k] + "<span>songs[" + k + "]</span></div>";
+      else html += '<div class="lt-cell ghost' + on + '">?<span>songs[' + k + "]</span></div>";
+    }
+    $("lt-cells").innerHTML = html;
+    $("lt-q").textContent = lt.done ? "The run is over. Change a setting or start over." : "i is " + lt.i + ". What happens in this round?";
+    var btns = $("lt-ask").querySelectorAll("button");
+    for (var b = 0; b < btns.length; b++) btns[b].style.display = lt.done ? "none" : "";
+  };
+  var ltGuess = function (guess) {
+    if (lt.done) return;
+    var r = LT.step(lt, guess);
+    $("lt-verdict").innerHTML = (r.right ? '<span class="lt-good">Right: ' : '<span class="lt-bad">Not quite: you said ' + words[guess] + ", it was ") + words[r.actual] + ".</span>";
+    $("lt-console").textContent = lt.out.join("\n");
+    if (lt.done) $("lt-why").style.display = "";
     ltDraw();
-    return;
-  }
-  lt.round = lt.round + 1;
-  var before = lt.total;
-  lt.total = lt.total + LT_STEPS[lt.i];
-  var row = document.createElement("tr");
-  row.innerHTML = "<td>" + lt.round + "</td><td>" + lt.i + "</td><td>" + LT_STEPS[lt.i] + "</td><td>" + before + " + " + LT_STEPS[lt.i] + " = <b>" + lt.total + "</b></td>";
-  document.getElementById("lt-rows").appendChild(row);
-  msg.textContent = "Round " + lt.round + ": total gets " + LT_STEPS[lt.i] + " added (the SAME box, updated). Then i++ makes i " + (lt.i + 1) + ".";
-  lt.i = lt.i + 1;
-  ltDraw();
+  };
+  $("lt-start").onchange = ltReset;
+  $("lt-cond").onchange = ltReset;
+  $("lt-reset").onclick = ltReset;
+  $("lt-why").onclick = function () { $("lt-whytext").textContent = LT.why(lt.start, lt.cond, lt.ending, LT.songs.length); };
+  var gb = $("lt-ask").querySelectorAll("button");
+  for (var g = 0; g < gb.length; g++) gb[g].onclick = (function (x) { return function () { ltGuess(x); }; })(gb[g].getAttribute("data-guess"));
+  ltReset();
 }
-ltReset();
 </script>

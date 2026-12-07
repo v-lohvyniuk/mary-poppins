@@ -33,7 +33,7 @@ Then **scope**: a box only exists inside the `{}` where it was created. That dec
    - Example idea:
      - for-each: count the days with more than 8000 steps.
      - `while`: a plant 10 cm tall grows 3 cm a week. How many weeks until it's at least 20 cm? (Trace: 10 → 13 → 16 → 19 → 22, so 4 weeks.)
-   - Picture: `m07_loop_tracer.html`, for the idea "say the value after each round before you press Next". Then trace the plant `while` the same way in text.
+   - Picture: `m07_loop_tracer.html`, for the habit "say what this round does before you click". Then trace the plant `while` the same way in text.
 2. **Scope: a box lives inside its `{}`** · interview: yes
    - A box created inside the loop's `{}` is created **fresh every round** and **doesn't exist after the loop**.
    - So a counter, a running total or a "largest so far" must be created **before** the loop. The same goes for `i`: it exists only inside the `for`.
@@ -41,7 +41,7 @@ Then **scope**: a box only exists inside the `{}` where it was created. That dec
    - "Largest so far" starts with a **real value** from the array (`steps[0]`), not 0. What if every value is negative?
    - At work: "cannot find symbol" is a daily compile error, and interviewers ask "what is variable scope?".
    - Example idea: show `for (…) { int total = 0; total = total + steps[i]; } return total;` and ask her to predict the compiler's answer ("cannot find symbol" at the return line). Then: where should `total` be born?
-   - Picture: `m08_scope_boxes.svg` (picture skill). Ask: "which boxes can the `return` line see?"
+   - Picture: `m08_scope_boxes.html` (interactive, picture skill): she puts a print line before, inside or after the loop and guesses whether it compiles. Ask: "where can `size` be used, and why not after the loop?"
 
 ## Nice to know
 - `do { … } while (condition);` runs the body at least once. Rare in test code.
@@ -104,7 +104,7 @@ Before she starts: the starter already passes 2 of 21 tests (the "answer is 0" c
 
 **countFailed: `expected: <2> but was: <1>` (counter reset every round)**
 - Level 1: "How many times is the line that sets `failed` to 0 run?"
-- Level 2: "A box created or reset inside `{}` starts again every round." (Concept 2, show `m08_scope_boxes.svg`.)
+- Level 2: "A box created or reset inside `{}` starts again every round." (Concept 2, show `m08_scope_boxes.html`.)
 - Level 3: `create the counter once, before the loop; inside the loop only add to it`
 
 **monthsToGoal: "timed out after 2 seconds"**
@@ -142,7 +142,7 @@ Before she starts: the starter already passes 2 of 21 tests (the "answer is 0" c
 
 **Scope: `cannot find symbol` at the `return` line**
 - Level 1: "Java says it doesn't know that name on the return line. Where was that box born?"
-- Level 2: "A box created inside `{}` disappears at the `}`. Move its birth (the line with the type) before the loop." (Concept 2, `m08_scope_boxes.svg`.)
+- Level 2: "A box created inside `{}` disappears at the `}`. Move its birth (the line with the type) before the loop." (Concept 2, `m08_scope_boxes.html`.)
 - Level 3: `create the box before the loop; inside the loop only update it`
 
 **firstIndexAbove: `return i` after the loop (cannot find symbol)**
@@ -158,7 +158,7 @@ Before she starts: the starter already passes 2 of 21 tests (the "answer is 0" c
 ## Common mistakes
 (Line numbers depend on her code, so they're shown as `…`.)
 - **`==` on the statuses:** `countFailed({OK, FAILED, OK, FAILED}) from the API should be 2 ==> expected: <2> but was: <0>` → m04, the library-card analogy again.
-- **Counter reset every round:** `... should be 2 ==> expected: <2> but was: <1>` → concept 2, `m08_scope_boxes.svg`.
+- **Counter reset every round:** `... should be 2 ==> expected: <2> but was: <1>` → concept 2, `m08_scope_boxes.html`.
 - **A loop that never stops:** `threeMonthsFromZero() timed out after 2 seconds` → concept 1: nothing inside the loop changes what the condition checks.
 - **`<=` in the while:** `monthsToGoal(saved 0, monthly 10000, goal 30000) should be 3 ... ==> expected: <3> but was: <4>`
 - **Largest starts at 0:** `largestCents({-500, -1200, -50}) should be -50: ... 0 is not in the array ==> expected: <-50> but was: <0>`

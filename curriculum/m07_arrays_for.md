@@ -40,8 +40,8 @@ Test code is full of lists: all the rows in a transaction table, all the amounts
    - For a running total: create the box **before** the loop and update the **same box** inside it (`total = total + steps[i];`, the m02 direction of `=`).
    - **Off-by-one:** start at 1 and you skip the first item. Use `<=` instead of `<` and you run one too far and crash.
    - At work: totals and counts over table rows and response items. "Find the off-by-one" is a common interview task.
-   - Example idea: total steps over the week. She presses *Next round* in the tracer and says what `total` will be before pressing. Then: what changes with `i = 1`? With `<=`?
-   - Picture: `m07_loop_tracer.html` (interactive, picture skill). Use it again for any off-by-one failure. If she slips on `total = total + …` (which box changes), show `m02_assignment_direction.svg`.
+   - Example idea: total steps over the week, traced in text: she says what `total` is after each round. Then: what changes with `i = 1`?
+   - Picture: `m07_loop_tracer.html` (interactive, picture skill): a loop prints a playlist, and she guesses each round (prints, stops, crash) before the real output shows. Try the `i = 1` switch too. **Keep the `<=` switch until after the countRefunds bug hunt** (it shows that bug). Use it again for any off-by-one failure after that. If she slips on `total = total + …` (which box changes), show `m02_assignment_direction.html`.
 
 ## Nice to know
 - An array has a fixed size: it can't grow. Lists that grow (`ArrayList`) come in m13.
@@ -116,7 +116,7 @@ Before she starts: the starter already passes 2 of 21 tests (the "answer is 0" c
   ```
   → "ERROR (crashed)" means her code crashed; it didn't just give a wrong answer. "Index 3, length 3": there's no box number 3, because the last is 2. The `[… line …]` is **her** line.
 - **Loop starts at 1:** `totalCents({5000}) should be 5000: the first payment counts too ==> expected: <5000> but was: <0>`
-- **A new box instead of the running total** (`int newTotal = total + amounts[i];`): `totalCents({1250, 400, 9900}) should be 11550 ... ==> expected: <11550> but was: <0>` → m02: update the SAME box (`m02_assignment_direction.svg`).
+- **A new box instead of the running total** (`int newTotal = total + amounts[i];`): `totalCents({1250, 400, 9900}) should be 11550 ... ==> expected: <11550> but was: <0>` → m02: update the SAME box (`m02_assignment_direction.html`).
 - **`>=` for "more than":** `countAbove({100, 5000, 9000, 4000}, limit 4000) should be 2: ... ==> expected: <2> but was: <3>`
 - **`length()` on an array:** `Statement.java line …: cannot find symbol` → "arrays: `length` without brackets. Strings: `length()`." Each compile error stops ALL modules from building.
 - **A fixed last index** (`amounts[2]`): passes for 3 items, then `lastPayment({700, 25}) should be 25: it must work for any length ...` crashes.

@@ -1,0 +1,124 @@
+<h2 class="sr-only">Scope: pick a print line and a place in the method, guess whether it compiles, then see the real check.sh result or console output.</h2>
+<style>
+.sc-code{font-family:var(--font-mono);font-size:13px;line-height:1.7;background:var(--bg-neutral);border-radius:8px;padding:10px 14px;margin:8px 0 12px;white-space:pre}
+.sc-slot{display:inline-block;font-family:var(--font-mono);font-size:12px;border:0.5px dashed var(--border-stronger);border-radius:6px;padding:0 8px;cursor:pointer;color:var(--text-secondary)}
+.sc-slot.on{border-style:solid;border-color:var(--border-accent);background:var(--bg-accent);color:var(--text-accent)}
+.sc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--text-secondary)}
+.sc-out{font-family:var(--font-mono);font-size:13px;line-height:1.7;border:0.5px solid var(--border-strong);border-radius:8px;padding:10px 14px;min-height:44px;white-space:pre-wrap}
+.sc-small{font-size:13px;color:var(--text-secondary);margin:4px 0}
+.sc-bad{color:var(--text-danger)}
+.sc-good{color:var(--text-success)}
+table.sc{border-collapse:collapse;font-size:13px;margin-top:6px}
+table.sc th,table.sc td{padding:4px 12px;border-bottom:0.5px solid var(--border);text-align:left}
+table.sc th{font-weight:500}
+</style>
+<div class="sc-row">
+  <span>The line to place:</span>
+  <select id="sc-var"><option value="total">System.out.println(total);</option><option value="size">System.out.println(size);</option></select>
+</div>
+<div class="sc-code" id="sc-code"></div>
+<div class="sc-row" id="sc-ask">
+  <span id="sc-q"></span>
+  <button data-guess="ok">compiles</button>
+  <button data-guess="error">compile error</button>
+</div>
+<div class="sc-small" id="sc-err"></div>
+<div class="sc-small" id="sc-verdict"></div>
+<div class="sc-small">bash scripts/check.sh, or the console when it runs with {"Ann", "Olga", "Maximilian"}</div>
+<div class="sc-out" id="sc-out"></div>
+<div class="sc-small" style="margin-top:12px">What you found so far</div>
+<table class="sc"><thead><tr><th></th><th>place A</th><th>place B</th><th>place C</th></tr></thead><tbody id="sc-found"></tbody></table>
+<script>
+var SC = {
+  names: ["Ann", "Olga", "Maximilian"],
+  base: [
+    "package com.merrypoppins.demo;",
+    "",
+    "class Guests {",
+    "    static void printSizes(String[] names) {",
+    "        int total = names.length;",
+    "SLOT_A",
+    "        for (String n : names) {",
+    "            int size = n.length();",
+    "SLOT_B",
+    "        }",
+    "SLOT_C",
+    "    }",
+    "}"
+  ],
+  lineNumber: function (slot) {
+    var n = 0;
+    for (var k = 0; k < SC.base.length; k++) {
+      var l = SC.base[k];
+      if (l.indexOf("SLOT_") === 0) { if (l === "SLOT_" + slot) return n + 1; continue; }
+      n = n + 1;
+    }
+    return -1;
+  },
+  result: function (v, slot) {
+    if (v === "size" && slot !== "B") {
+      return {ok: false, text: "Result: COMPILE ERROR (1 problem(s)) - the code could not be built, so no tests ran.\nNote: one broken file anywhere in exercises/ stops ALL modules from building.\n  src/main/java/com/merrypoppins/demo/Guests.java line " + SC.lineNumber(slot) + ": cannot find symbol"};
+    }
+    var out = [];
+    if (slot === "B") {
+      for (var i = 0; i < SC.names.length; i++) out.push(v === "size" ? String(SC.names[i].length) : String(SC.names.length));
+    } else {
+      out.push(String(SC.names.length));
+    }
+    return {ok: true, text: out.join("\n")};
+  },
+  check: function (v, slot, guess) {
+    var r = SC.result(v, slot);
+    return {right: (guess === "ok") === r.ok, result: r};
+  }
+};
+if (typeof document !== "undefined") {
+  var sc = {slot: null, found: {}};
+  var $ = function (id) { return document.getElementById(id); };
+  var scDraw = function () {
+    var v = $("sc-var").value;
+    var html = "";
+    for (var k = 0; k < SC.base.length; k++) {
+      var l = SC.base[k];
+      if (l.indexOf("SLOT_") === 0) {
+        var s = l.slice(5);
+        var indent = s === "B" ? "            " : "        ";
+        var label = sc.slot === s ? "System.out.println(" + v + ");" : "place " + s;
+        html += indent + '<span class="sc-slot' + (sc.slot === s ? " on" : "") + '" data-slot="' + s + '">' + label + "</span>\n";
+      } else {
+        html += l.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "\n";
+      }
+    }
+    $("sc-code").innerHTML = html;
+    var spans = $("sc-code").querySelectorAll(".sc-slot");
+    for (var j = 0; j < spans.length; j++) spans[j].onclick = (function (x) { return function () { sc.slot = x; $("sc-err").textContent = ""; $("sc-verdict").textContent = ""; $("sc-out").textContent = ""; scDraw(); }; })(spans[j].getAttribute("data-slot"));
+    $("sc-q").textContent = sc.slot ? "With the line in place " + sc.slot + ": does it compile?" : "Click a place in the code for the line. Then guess.";
+    var rows = "";
+    var vars = ["total", "size"];
+    for (var r = 0; r < vars.length; r++) {
+      rows += "<tr><td style=\"font-family:var(--font-mono)\">" + vars[r] + "</td>";
+      var slots = ["A", "B", "C"];
+      for (var c = 0; c < slots.length; c++) {
+        var f = sc.found[vars[r] + slots[c]];
+        rows += "<td>" + (f === undefined ? "?" : (f ? '<span class="sc-good">compiles</span>' : '<span class="sc-bad">error</span>')) + "</td>";
+      }
+      rows += "</tr>";
+    }
+    $("sc-found").innerHTML = rows;
+  };
+  var scGuess = function (guess) {
+    if (!sc.slot) { $("sc-err").innerHTML = '<span class="sc-bad">Pick a place in the code first.</span>'; return; }
+    var v = $("sc-var").value;
+    var r = SC.check(v, sc.slot, guess);
+    $("sc-err").textContent = "";
+    $("sc-verdict").innerHTML = r.right ? '<span class="sc-good">Your guess was right.</span>' : '<span class="sc-bad">Your guess was wrong. Look at the output.</span>';
+    $("sc-out").textContent = r.result.text;
+    sc.found[v + sc.slot] = r.result.ok;
+    scDraw();
+  };
+  $("sc-var").onchange = function () { $("sc-verdict").textContent = ""; $("sc-out").textContent = ""; scDraw(); };
+  var gb = $("sc-ask").querySelectorAll("button");
+  for (var g = 0; g < gb.length; g++) gb[g].onclick = (function (x) { return function () { scGuess(x); }; })(gb[g].getAttribute("data-guess"));
+  scDraw();
+}
+</script>
