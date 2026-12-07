@@ -405,8 +405,8 @@
         "true runs the if block, false runs the else block",
         "always exactly one block runs, never both, never none"
       ],
-      "interval_days": 4,
-      "due_date": "2026-12-04",
+      "interval_days": 8,
+      "due_date": "2026-12-15",
       "history": [
         {
           "date": "2026-11-27",
@@ -414,6 +414,10 @@
         },
         {
           "date": "2026-11-30",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-07",
           "result": "correct"
         }
       ]
@@ -427,8 +431,8 @@
         "so the order of the checks matters: most important rule first",
         "the final else runs only if nothing above was true"
       ],
-      "interval_days": 1,
-      "due_date": "2026-12-05",
+      "interval_days": 2,
+      "due_date": "2026-12-09",
       "history": [
         {
           "date": "2026-11-27",
@@ -449,6 +453,10 @@
         {
           "date": "2026-12-04",
           "result": "wrong"
+        },
+        {
+          "date": "2026-12-07",
+          "result": "correct"
         }
       ]
     },
@@ -486,8 +494,8 @@
         "in double quotes it is fixed text: the word status, letter by letter",
         "without quotes it is the box named status: Java uses what is inside it"
       ],
-      "interval_days": 4,
-      "due_date": "2026-12-04",
+      "interval_days": 8,
+      "due_date": "2026-12-15",
       "history": [
         {
           "date": "2026-11-27",
@@ -495,6 +503,10 @@
         },
         {
           "date": "2026-11-30",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-07",
           "result": "correct"
         }
       ]
@@ -554,8 +566,8 @@
         "startsWith checks the beginning, contains checks anywhere in the text",
         "they care about capitals: lisbon is not Lisbon"
       ],
-      "interval_days": 1,
-      "due_date": "2026-12-04",
+      "interval_days": 2,
+      "due_date": "2026-12-09",
       "history": [
         {
           "date": "2026-11-29",
@@ -568,6 +580,10 @@
         {
           "date": "2026-12-03",
           "result": "wrong"
+        },
+        {
+          "date": "2026-12-07",
+          "result": "correct"
         }
       ]
     },
@@ -645,11 +661,15 @@
         "ls -a lists all files, also hidden ones that start with a dot",
         "cd .. goes one folder up (with a space after cd)"
       ],
-      "interval_days": 2,
-      "due_date": "2026-12-04",
+      "interval_days": 4,
+      "due_date": "2026-12-11",
       "history": [
         {
           "date": "2026-12-02",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-07",
           "result": "correct"
         }
       ]
@@ -707,12 +727,16 @@
         "space M: changed on the table, not staged; M space: staged, ready to commit",
         "A space: a new file that is staged"
       ],
-      "interval_days": 1,
-      "due_date": "2026-12-04",
+      "interval_days": 2,
+      "due_date": "2026-12-09",
       "history": [
         {
           "date": "2026-12-03",
           "result": "wrong"
+        },
+        {
+          "date": "2026-12-07",
+          "result": "correct"
         }
       ]
     },
@@ -883,9 +907,14 @@
         "count did not change: the result went into a new box nobody returns",
         "only the box on the LEFT of = changes, so count must be on the left: count = count + 2 (no int, the box already exists)"
       ],
-      "interval_days": 1,
-      "due_date": "2026-12-04",
-      "history": []
+      "interval_days": 2,
+      "due_date": "2026-12-09",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "result": "correct"
+        }
+      ]
     },
     {
       "id": "m05-014",
@@ -924,6 +953,19 @@
       ],
       "interval_days": 1,
       "due_date": "2026-12-07",
+      "history": []
+    },
+    {
+      "id": "m06-001",
+      "module": "m06_methods",
+      "question": "In static boolean isAdult(int age), what comes out, what is the name, what goes in? And what does return do?",
+      "expected_answer": [
+        "out: a boolean; name: isAdult; in: one int called age",
+        "return hands the value back to the code that called the method",
+        "return ends the method right there"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-08",
       "history": []
     }
   ]

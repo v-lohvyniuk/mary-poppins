@@ -30,8 +30,10 @@ public class FeeRules {
      *   Out:         an int, the fee in cents
      *   Examples:    10000 -> 200,   2550 -> 51
      */
-    // TODO: write the method atmFeeCents here
-
+    static int atmFeeCents (int amountCents){
+        int atmFee = amountCents * 2 / 100;
+        return atmFee;
+    }
 
     /*
      * A transfer is "large" when the amount is MORE THAN 100000 cents (1000.00).
@@ -42,7 +44,10 @@ public class FeeRules {
      *   Out:         a boolean
      *   Examples:    150000 -> true,   100000 -> false
      */
-    // TODO: write the method isLargeTransfer here
+    static boolean isLargeTransfer (int amountCents){
+        boolean isLarge = amountCents > 100000;
+        return isLarge;
+    }
 
 
     /*
@@ -54,6 +59,8 @@ public class FeeRules {
      *   Out:         a String
      *   Example:     "1234" -> "**** 1234"
      */
-    // TODO: write the method maskedCard here
-
+    static String maskedCard (String lastFour){
+        String masked = "**** " + lastFour;
+        return masked;
+    }
 }
