@@ -18,7 +18,8 @@ Check the table below (and `pictures/` next to this file). A ready-made picture 
 | `pictures/m05_git_three_places.html` | **interactive**: working folder → staging area → history, with the live `git status --short` code | m05 concept 2, and her open struggle reading `MM`, `AM`, ` M`, `M ` |
 | `pictures/m06_method_header.svg` | the parts of a header: magic word, what comes out, name, what goes in, plus `return` | m06 concept 1, a header mistake ("has no method …"), m03-004 (returning a fixed value) |
 | `pictures/m07_array_indexes.svg` | an array numbered from 0, `length`, last = `length - 1`, index out of bounds | m07 concept 1, any "Index N out of bounds" |
-| `pictures/m07_loop_tracer.html` | **interactive**: a classic `for` loop round by round, with `i = 1` and `<=` bug switches | m07 concept 2, off-by-one, running totals |
+| `pictures/m07_loop_tracer.html` | **interactive**: a classic `for` loop round by round, with `i = 1` and `<=` bug switches | m07 concept 2, off-by-one, running totals; m08 concept 1 (trace a `while` the same way) |
+| `pictures/m08_scope_boxes.svg` | scope: a box created in the method lives to the `return`; a box created inside the loop is fresh each round and gone after it | m08 concept 2, any "cannot find symbol" at a `return` after a loop, a counter that resets every round |
 
 The curriculum file can also have a **Picture** line under a concept. Follow it: it says which file to use or what to draw.
 

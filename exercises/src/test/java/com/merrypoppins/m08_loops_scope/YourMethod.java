@@ -1,4 +1,4 @@
-package com.merrypoppins.m07_loops_arrays;
+package com.merrypoppins.m08_loops_scope;
 
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Test helper (not part of the exercise). In m07 the learner writes one method header herself (countFailed),
+ * Test helper (not part of the exercise). In m08 the learner writes one method header herself (countFailed),
  * so the tests can't call her methods directly: the project wouldn't compile before she writes them.
  * This finds her method by name and types and explains in plain words when the header doesn't match.
  */

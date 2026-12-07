@@ -1,4 +1,4 @@
-package com.merrypoppins.m07_loops_arrays;
+package com.merrypoppins.m07_arrays_for;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -34,9 +34,21 @@ class TotalsTest {
     }
 
     @Test
+    void totalWithRefundsSubtractsThem() {
+        assertEquals(800, Totals.totalCents(new int[] {1000, -300, 100}),
+                "totalCents({1000, -300, 100}) should be 800: a refund (-300) makes the total smaller");
+    }
+
+    @Test
     void countsPaymentsMoreThanTheLimit() {
         assertEquals(2, Totals.countAbove(new int[] {100, 5000, 9000, 4000}, 4000),
                 "countAbove({100, 5000, 9000, 4000}, limit 4000) should be 2: 5000 and 9000. Exactly 4000 is not MORE THAN 4000");
+    }
+
+    @Test
+    void countsWithAnotherLimit() {
+        assertEquals(3, Totals.countAbove(new int[] {600, 700, 800, 50}, 500),
+                "countAbove({600, 700, 800, 50}, limit 500) should be 3: 600, 700 and 800");
     }
 
     @Test
