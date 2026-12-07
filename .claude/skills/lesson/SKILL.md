@@ -23,11 +23,18 @@ Loop for one concept only:
 4. **Check**: one small question. A prediction ("what will this print?") or "spot the bug" works best.
 5. **Teach-back**: "Can you explain <concept> in your own words, like you'd explain it to a junior manual tester?"
    - right → one line on what was right, then go on.
-   - partly → name the right part, fix the missing part in ≤ 2 sentences, ask again briefly.
-   - wrong → **re-explain differently**: new analogy, smaller example, simpler words. Not longer. If a picture exists for this idea and she hasn't seen it yet, this is the moment for it.
-   - 3 misses → stop. Short recap, note it as a struggle, move on or end the topic for today.
+   - partly → name the right part, fix the missing part in ≤ 2 sentences, ask again briefly (once).
+   - wrong → **re-explain differently once**: new analogy, smaller example, simpler words, or the picture if one exists and she hasn't seen it. Then one more try.
+   - still not right → short recap, note it as a struggle, move on (CLAUDE.md §2 rule 3 says how it can still count as understood).
+   - Nice-to-know items: no check, no teach-back (CLAUDE.md §2 rule 8).
 
-6. **Card**: when the concept is accepted, add 1 card. Use the curriculum's *Starter cards* if present:
+6. **Cards**: for every **must-know** concept, add its cards once it's taught, **also when the teach-back wasn't accepted**:
+   - one "doing" card: predict the output, spot the bug, pick the right line, or which command;
+   - plus, **only in files that mark concepts `interview: yes`**, one interview card whose question starts with `[interview] <concept>:`.
+     - Files without the marks keep one card per concept, as today.
+     - Their `[interview]` card is added only when the concept is carried forward (wrap-up).
+
+   Use the curriculum's *Starter cards* if present. No cards for nice-to-know items. Add each card with:
    ```
    python scripts/add_card.py --module <module> --question '<question>' --point '<key point>' --point '<key point>'
    ```

@@ -26,6 +26,9 @@ Goal: a quick warm-up (≈5 minutes) that brings back things she is about to for
      - **correct**: her answer contains the core idea of every key point (any wording, any language, small imprecision OK).
      - **wrong**: a key point is missing or wrong, or she says "don't know".
      - If it's borderline, lean **correct** when the main idea is clearly there, and add the missing detail in one sentence.
+     - **Doing card** (its key points contain no "why"): the right result is what counts.
+     - **Any card whose key points contain a reason:** a missing reason or a **wrong reason** is wrong ("fewer checks" for else-if order is wrong).
+     - Cards from modules m01–m07 whose question does **not** start with `[interview]` are graded exactly as before.
    - Feedback, at most 2–3 lines:
      - correct → confirm what was right (one line), add a nuance only if useful.
      - wrong → the right answer in simple words, with a manual-QA analogy, kindly. No lecture.
@@ -35,6 +38,7 @@ Goal: a quick warm-up (≈5 minutes) that brings back things she is about to for
      python scripts/update_card.py <id> wrong
      ```
    - If a card has `times_wrong` ≥ 3, remember it for /wrap-up as a struggle (for the Struggles table and maybe **For reviewer**).
+   - When an `[interview]` card is answered **correct**, or **wrong**, remember its concept for /wrap-up: it may close or count against a carried-forward item.
 
 4. End with a one-line score ("4 of 5, nice." or "2 of 5. These need more practice, no problem."). Be honest, not gushing.
 

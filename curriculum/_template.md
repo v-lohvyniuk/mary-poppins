@@ -25,11 +25,17 @@ HOW TO USE THIS TEMPLATE (for the curriculum author)
 - <concept> ≈ <manual-QA thing>   e.g. "method ≈ a reusable test step"
 
 ## Key concepts
-<!-- Teach in this order, one concept per chunk. Each concept should take ≤ 5 minutes. -->
-1. **<Concept>**: <the one thing she must understand>
+<!-- Must-know only (≤ 3). Teach in this order, one concept per chunk. Each concept should take ≤ 5 minutes. -->
+1. **<Concept>** · interview: <yes/no>: <the one thing she must understand>
+   - At work: <where she'll meet this in real test code, a real tool, or an interview>
    - Example idea: <a tiny example the tutor can show, NOT the exercise solution>
+   - Picture: <ready-made file in the picture skill, or what to draw, and the question to ask>
 2. **<Concept>**: ...
 3. **<Concept>**: ...
+
+## Nice to know
+<!-- Optional. One sentence each. The tutor mentions each at most once: no check, no card, no teach-back. Never an interview topic. -->
+- <item>
 
 ## Exercise
 **Files she edits:** `exercises/src/main/java/com/merrypoppins/m00_example/<File>.java`
@@ -41,11 +47,14 @@ HOW TO USE THIS TEMPLATE (for the curriculum author)
 
 ## Done when
 - [ ] `bash scripts/check.sh m00_example` prints `Result: PASS`
-- [ ] She can explain <concept X> in her own words (teach-back accepted by the tutor)
+- [ ] Code review by the tutor: no correctness issue left open
+- [ ] <concept X> (interview: yes): teach-back accepted (now, in /review, or via its interview card)
+- [ ] <concept Y> (interview: no): teach-back accepted, or her code shows it (no level-3 hint, File:line named, tests catch <typical mistake>)
 - [ ] <optional extra objective check>
 
 ## Hints for the tutor
-<!-- Optional. Pre-written rungs of the hint ladder for the tricky parts. Never beyond pseudo-code. -->
+<!-- Optional. Pre-written rungs of the hint ladder for the tricky parts. Never beyond pseudo-code.
+     For each must-know concept, say which test catches its typical mistake (needed for code evidence). -->
 - Level 1 (nudge): ...
 - Level 2 (point to line/concept): ...
 - Level 3 (pseudo-code): ...
@@ -55,7 +64,9 @@ HOW TO USE THIS TEMPLATE (for the curriculum author)
 - ...
 
 ## Starter cards
-<!-- The tutor adds these with scripts/add_card.py when the concept is first taught.
+<!-- One "doing" card per must-know concept (predict, spot the bug, pick the line, which command; key points = the result, no "why").
+     Plus one interview card per interview concept: question starts with "[interview] <concept>:"; key points may include the why; a wrong why is wrong.
+     The tutor adds these with scripts/add_card.py when the concept is first taught.
      Key points = what a correct answer must contain (meaning, not exact wording). -->
 - Q: <question>
   - <key point>

@@ -16,14 +16,20 @@ bash scripts/check.sh <module>
 Results and what to do:
 
 ### `Result: PASS`
-1. Say clearly: tests pass, so the exercise meets the **Done when** test criterion. Check the other **Done when** items in the curriculum (for example a teach-back). If one is missing, do it now.
+1. Say clearly: tests pass, so the exercise meets the **Done when** test criterion. The other **Done when** items are checked after the code review (step 4 below).
 2. **Check whether she touched the tests:** `git diff --stat -- exercises/src/test` and `git status --short exercises/src/test`. If test files changed, say so plainly and flag it for the reviewer. A pass with edited tests doesn't count.
 3. **Code review.** Read her files in `exercises/src/main/java/com/merrypoppins/<module>/`.
    - Honest. Passing tests ≠ good code. No praise for mediocre code. Name one concrete good thing only if there is one.
    - **At most 2–3 issues, most important first**: correctness/edge cases → readability and naming → style.
    - For each: `File.java:line`, what's wrong, why it matters in real automation work (one sentence). **Do not write the improved code.** Describe it, or use the hint ladder if she wants to fix it.
    - Keep other issues for later. If something should be looked at by a human (odd patterns, code that looks pasted from elsewhere), note it for **For reviewer**.
-4. The module is complete. Remember this for /wrap-up, which moves **Current module** to the next one.
+4. **Done when, the rest:**
+   - **Clean review:** no correctness issue from step 3 is left open. If one is, the module isn't done yet: she fixes it first (hint ladder, never the fix).
+   - **Each must-know concept understood** (CLAUDE.md §2 rule 3):
+     - accepted teach-back, **or**
+     - code evidence with all three conditions. Say the `File.java:line` out loud to her: "line 31 shows you've got `return`".
+   - **Interview concepts without an accepted teach-back:** ask now, once, using her own code as the example. If it's still off, tell her plainly and without pressure that it'll come back in her quiz. Remember it for /wrap-up as **carried forward**. It doesn't block the module.
+5. If step 4 is met (a clean review, and every must-know concept understood or, for interview concepts only, carried forward), the module is complete. Remember this for /wrap-up, which moves **Current module** to the next one. If the review left a correctness issue open, the module isn't complete yet.
 
 ### `Result: FAIL`
 1. Pick the **first** failing test only.
