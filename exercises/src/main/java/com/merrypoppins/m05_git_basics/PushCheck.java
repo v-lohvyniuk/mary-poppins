@@ -40,4 +40,5 @@ public class PushCheck {
         boolean pushNow = !hasUncommittedChanges && behind == 0 && ahead > 0;
         return pushNow; 
     }
+    // git practice
 }
