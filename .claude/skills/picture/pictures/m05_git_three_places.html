@@ -1,78 +1,173 @@
-<h2 class="sr-only">Git's three places: move one file between the working folder, the staging area and the history, and watch the git status --short code change.</h2>
+<h2 class="sr-only">Git places: editor, table (working folder), tray (staging area), history and GitHub. Do an action, guess the git status --short code, then see the real code. A challenge mode asks you to build a given code.</h2>
 <style>
-.gp-zones{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 14px}
-.gp-zone{border:0.5px solid var(--border-strong);border-radius:12px;padding:12px;min-height:118px}
-.gp-zone h3{margin:0 0 2px;font-size:14px;font-weight:500}
-.gp-cmd{font-size:12px;color:var(--text-secondary);font-family:var(--font-mono)}
-.gp-card{margin-top:10px;border-radius:8px;padding:8px 10px;font-family:var(--font-mono);font-size:13px;background:var(--bg-neutral);border:0.5px solid var(--border)}
-.gp-empty{margin-top:10px;font-size:12px;color:var(--text-muted)}
-.gp-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.gp-btns button{font:inherit;font-size:13px;padding:6px 12px;border-radius:var(--radius);border:0.5px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary);cursor:pointer}
-.gp-btns button:disabled{opacity:.4;cursor:default}
-.gp-status{border:0.5px solid var(--border-strong);border-radius:12px;padding:12px 14px}
-.gp-code{font-family:var(--font-mono);font-size:20px;white-space:pre}
-.gp-x{color:var(--text-success)}
-.gp-y{color:var(--text-warning)}
-.gp-note{font-size:13px;color:var(--text-secondary);margin-top:6px;line-height:1.6}
+.gp-laptop{border:0.5px dashed var(--border-stronger);border-radius:12px;padding:10px;margin:8px 0}
+.gp-zones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gp-zone{border:0.5px solid var(--border-strong);border-radius:8px;padding:8px;min-height:84px;font-size:13px}
+.gp-zone b{font-weight:500;font-size:14px;display:block}
+.gp-sub{font-size:12px;color:var(--text-secondary);font-family:var(--font-mono)}
+.gp-card{margin-top:8px;border-radius:6px;padding:4px 8px;font-family:var(--font-mono);font-size:12px;background:var(--bg-neutral)}
+.gp-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;font-size:14px;color:var(--text-secondary)}
+.gp-out{font-family:var(--font-mono);font-size:13px;line-height:1.7;border:0.5px solid var(--border-strong);border-radius:8px;padding:10px 14px;white-space:pre-wrap;min-height:48px}
+.gp-small{font-size:13px;color:var(--text-secondary);margin:4px 0}
+.gp-bad{color:var(--text-danger)}
+.gp-good{color:var(--text-success)}
 </style>
-<div class="gp-zones">
-  <div class="gp-zone"><h3 class="gp-y">Working folder</h3><div class="gp-cmd">your editor</div><div id="gp-w"></div></div>
-  <div class="gp-zone"><h3 class="gp-x">Staging area</h3><div class="gp-cmd">git add</div><div id="gp-s"></div></div>
-  <div class="gp-zone"><h3>History</h3><div class="gp-cmd">git commit</div><div id="gp-h"></div></div>
+<div class="gp-laptop">
+  <div class="gp-small">your laptop</div>
+  <div class="gp-zones">
+    <div class="gp-zone"><b>Editor</b><span class="gp-sub">typing</span><div id="gp-e"></div></div>
+    <div class="gp-zone"><b>Table</b><span class="gp-sub">working folder</span><div id="gp-w"></div></div>
+    <div class="gp-zone"><b>Tray</b><span class="gp-sub">staging area</span><div id="gp-s"></div></div>
+    <div class="gp-zone"><b>History</b><span class="gp-sub">commits</span><div id="gp-h"></div></div>
+  </div>
 </div>
-<div class="gp-btns">
-  <button id="gp-edit" onclick="gpEdit()">Edit the file</button>
-  <button id="gp-add" onclick="gpAdd()">git add</button>
-  <button id="gp-commit" onclick="gpCommit()">git commit</button>
-  <button onclick="gpReset(false)">Start: new file</button>
-  <button onclick="gpReset(true)">Start: saved file</button>
+<div class="gp-zone" style="min-height:0;margin-bottom:8px"><b>GitHub</b><span class="gp-sub">remote</span><div id="gp-r"></div></div>
+<div class="gp-row" id="gp-actions">
+  <button data-a="edit">edit</button>
+  <button data-a="save">save (Ctrl+S)</button>
+  <button data-a="add">git add</button>
+  <button data-a="commit">git commit</button>
+  <button data-a="push">git push</button>
 </div>
-<div class="gp-status">
-  <div class="gp-cmd">git status --short</div>
-  <div class="gp-code" id="gp-code"></div>
-  <div class="gp-note">1st letter: <span class="gp-x">staging area</span> compared with history. 2nd letter: <span class="gp-y">working folder</span> compared with the staging area.</div>
-  <div class="gp-note" id="gp-meaning"></div>
+<div class="gp-row" id="gp-guess" style="display:none">
+  <span>Guess the git status --short code now:</span>
+</div>
+<div class="gp-small" id="gp-err"></div>
+<div class="gp-small" id="gp-verdict"></div>
+<div class="gp-small">git status</div>
+<div class="gp-out" id="gp-out"></div>
+<div class="gp-row"><button id="gp-why">Why?</button><span class="gp-small" id="gp-whytext"></span></div>
+<div class="gp-small">Your story: <span id="gp-story"></span></div>
+<div class="gp-row">
+  <button id="gp-new">Start: new file</button>
+  <button id="gp-old">Start: committed file</button>
+  <button id="gp-chal">Challenge: build a code</button>
+  <span id="gp-target"></span>
 </div>
 <script>
-var gp = {w: 1, s: null, h: null};
-var gpMeaning = {
-  "??": "A new file. Git doesn't track it yet.",
-  "A ": "A new file in the staging area, ready to commit.",
-  "AM": "A new file was added, then changed again. The tray has the old version, the folder has a newer one.",
-  "M ": "Changed and added. Ready to commit.",
-  " M": "Changed in the folder, not added yet.",
-  "MM": "Added, then changed AGAIN. Two different versions: one in the tray, a newer one in the folder.",
-  "": "Nothing to show: all three places have the same version."
-};
-function gpCard(v) {
-  return v === null ? '<div class="gp-empty">empty</div>' : '<div class="gp-card">Wallet.java v' + v + '</div>';
-}
-function gpCodeNow() {
-  if (gp.s === null && gp.h === null) return "??";
-  var x = gp.s !== gp.h ? (gp.h === null ? "A" : "M") : " ";
-  var y = gp.w !== gp.s ? "M" : " ";
-  return (x + y).trim() === "" ? "" : x + y;
-}
-function gpDraw() {
-  document.getElementById("gp-w").innerHTML = gpCard(gp.w);
-  document.getElementById("gp-s").innerHTML = gpCard(gp.s);
-  document.getElementById("gp-h").innerHTML = gpCard(gp.h);
-  var c = gpCodeNow();
-  var codeEl = document.getElementById("gp-code");
-  if (c === "") {
-    codeEl.textContent = "(empty)";
-  } else if (c === "??") {
-    codeEl.innerHTML = "?? Wallet.java";
-  } else {
-    codeEl.innerHTML = '<span class="gp-x">' + (c[0] === " " ? "&nbsp;" : c[0]) + '</span><span class="gp-y">' + (c[1] === " " ? "&nbsp;" : c[1]) + "</span> Wallet.java";
+var GP = {
+  CODES: ["??", "A ", "AM", "M ", " M", "MM", ""],
+  start: function (kind) {
+    if (kind === "new") return {e: 1, w: 1, s: null, h: null, commits: 3, pushed: 3, story: []};
+    return {e: 1, w: 1, s: 1, h: 1, commits: 3, pushed: 3, story: []};
+  },
+  code: function (g) {
+    if (g.s === null && g.h === null) return "??";
+    var x = g.s !== g.h ? (g.h === null ? "A" : "M") : " ";
+    var y = g.w !== g.s ? "M" : " ";
+    return x + y === "  " ? "" : x + y;
+  },
+  apply: function (g, a) {
+    var note = "";
+    if (a === "edit") { g.e = g.e + 1; }
+    if (a === "save") { if (g.e === g.w) note = "(nothing new to save)"; g.w = g.e; }
+    if (a === "add") { g.s = g.w; }
+    if (a === "commit") {
+      if (g.s === null && g.h === null) note = 'nothing added to commit but untracked files present (use "git add" to track)';
+      else if (g.s === g.h) note = g.w !== g.s ? 'no changes added to commit (use "git add" and/or "git commit -a")' : "nothing to commit, working tree clean";
+      else { g.h = g.s; g.commits = g.commits + 1; }
+    }
+    if (a === "push") {
+      if (g.commits === g.pushed) note = "Everything up-to-date";
+      else { note = "To github.com:me/budget.git\n   aaea8c0..edad0dc  main -> main"; g.pushed = g.commits; }
+    }
+    g.story.push(a === "save" ? "save" : a === "edit" ? "edit" : "git " + a);
+    return note;
+  },
+  branchLine: function (g) {
+    var ahead = g.commits - g.pushed;
+    if (ahead === 0) return "Your branch is up to date with 'origin/main'.";
+    return "Your branch is ahead of 'origin/main' by " + ahead + " commit" + (ahead === 1 ? "" : "s") + ".";
+  },
+  statusText: function (g) {
+    var c = GP.code(g);
+    return "$ git status   (top lines)\nOn branch main\n" + GP.branchLine(g) + "\n\n$ git status --short\n" + (c === "" ? "" : c + " Budget.java");
+  },
+  meaning: {
+    "??": "The table has a file Git has never tracked. Nothing for it in the tray or history.",
+    "A ": "1st letter A: the tray has a new file that history doesn't have. 2nd letter blank: the table matches the tray.",
+    "AM": "1st letter A: the tray has a new file. 2nd letter M: the table was saved again after git add, so the table differs from the tray.",
+    "M ": "1st letter M: the tray differs from history. 2nd letter blank: the table matches the tray.",
+    " M": "1st letter blank: the tray matches history. 2nd letter M: the table was saved with a change that isn't in the tray.",
+    "MM": "Both letters M: the tray differs from history, and the table differs from the tray. A save happened after the last git add.",
+    "": "Empty: table, tray and history all have the same version. Edits only in the editor don't count until you save."
+  },
+  show: function (c) { return c === "" ? "(empty)" : c === "??" ? "??" : c.replace(/ /g, "␣"); },
+  pickTarget: function (n) { var t = ["AM", "MM", " M", "M "]; return t[n % t.length]; },
+  startFor: function (target) { return target === "AM" ? "new" : "old"; },
+  act: function (g, a) {
+    if (g.waiting) return {blocked: true};
+    var note = GP.apply(g, a);
+    g.waiting = true;
+    return {blocked: false, note: note};
+  },
+  guess: function (g, c) {
+    if (!g.waiting) return null;
+    g.waiting = false;
+    var real = GP.code(g);
+    return {right: c === real, real: real};
   }
-  document.getElementById("gp-meaning").textContent = gpMeaning[c];
-  document.getElementById("gp-add").disabled = gp.w === gp.s;
-  document.getElementById("gp-commit").disabled = gp.s === null || gp.s === gp.h;
+};
+if (typeof document !== "undefined") {
+  var gp = GP.start("new");
+  var target = null;
+  var chalCount = 0;
+  var lastNote = "";
+  var $ = function (id) { return document.getElementById(id); };
+  var card = function (v, extra) { return v === null ? '<div class="gp-small">empty</div>' : '<div class="gp-card">Budget.java v' + v + (extra || "") + "</div>"; };
+  var gpDraw = function () {
+    $("gp-e").innerHTML = card(gp.e, gp.e !== gp.w ? " (unsaved)" : "");
+    $("gp-w").innerHTML = card(gp.w);
+    $("gp-s").innerHTML = card(gp.s);
+    $("gp-h").innerHTML = card(gp.h) + '<div class="gp-small">' + gp.commits + " commits</div>";
+    $("gp-r").innerHTML = '<div class="gp-card">' + gp.pushed + " commits</div>";
+    $("gp-story").textContent = gp.story.length ? gp.story.join(" → ") : "(nothing yet)";
+    $("gp-target").textContent = target === null ? "" : "Target code: " + GP.show(target);
+  };
+  var gpReveal = function () {
+    $("gp-out").textContent = (lastNote ? lastNote + "\n\n" : "") + GP.statusText(gp);
+    if (target !== null && GP.code(gp) === target) {
+      $("gp-verdict").innerHTML += ' <span class="gp-good">Target reached in ' + gp.story.length + " steps.</span>";
+      target = null;
+    }
+    gpDraw();
+  };
+  var gpAct = function (a) {
+    var r = GP.act(gp, a);
+    if (r.blocked) { $("gp-err").innerHTML = '<span class="gp-bad">Guess the code first.</span>'; return; }
+    lastNote = r.note;
+    $("gp-whytext").textContent = "";
+    $("gp-verdict").textContent = "";
+    $("gp-out").textContent = "?";
+    $("gp-guess").style.display = "";
+    gpDraw();
+  };
+  var gpGuess = function (c) {
+    var r = GP.guess(gp, c);
+    if (r === null) return;
+    var real = r.real;
+    $("gp-err").textContent = "";
+    $("gp-guess").style.display = "none";
+    $("gp-verdict").innerHTML = r.right ? '<span class="gp-good">Right: ' + GP.show(real) + ".</span>" : '<span class="gp-bad">You said ' + GP.show(c) + ", it is " + GP.show(real) + ".</span>";
+    gpReveal();
+  };
+  var gpStart = function (kind) {
+    gp = GP.start(kind); lastNote = "";
+    $("gp-guess").style.display = "none"; $("gp-err").textContent = ""; $("gp-verdict").textContent = ""; $("gp-whytext").textContent = "";
+    $("gp-out").textContent = GP.statusText(gp);
+    gpDraw();
+  };
+  var gb = "";
+  for (var i = 0; i < GP.CODES.length; i++) gb += '<button data-c="' + GP.CODES[i] + '" style="font-family:var(--font-mono)">' + GP.show(GP.CODES[i]) + "</button>";
+  $("gp-guess").innerHTML += gb;
+  var cbs = $("gp-guess").querySelectorAll("button");
+  for (var j = 0; j < cbs.length; j++) cbs[j].onclick = (function (x) { return function () { gpGuess(x); }; })(cbs[j].getAttribute("data-c"));
+  var abs = $("gp-actions").querySelectorAll("button");
+  for (var k = 0; k < abs.length; k++) abs[k].onclick = (function (x) { return function () { gpAct(x); }; })(abs[k].getAttribute("data-a"));
+  $("gp-why").onclick = function () { $("gp-whytext").textContent = gp.waiting ? "Guess first." : GP.meaning[GP.code(gp)]; };
+  $("gp-new").onclick = function () { target = null; gpStart("new"); };
+  $("gp-old").onclick = function () { target = null; gpStart("old"); };
+  $("gp-chal").onclick = function () { var t = GP.pickTarget(chalCount); gpStart(GP.startFor(t)); target = t; chalCount = chalCount + 1; gpDraw(); };
+  gpStart("new");
 }
-function gpEdit() { gp.w = gp.w + 1; gpDraw(); }
-function gpAdd() { gp.s = gp.w; gpDraw(); }
-function gpCommit() { gp.h = gp.s; gpDraw(); }
-function gpReset(saved) { gp = saved ? {w: 1, s: 1, h: 1} : {w: 1, s: null, h: null}; gpDraw(); }
-gpDraw();
 </script>

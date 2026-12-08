@@ -88,7 +88,8 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
                 <configuration>
-                    <trimStackTrace>true</trimStackTrace>
+                    <!-- false: a crash points at HER line, not only the test's (check.sh shows the first com.merrypoppins frame). -->
+                    <trimStackTrace>false</trimStackTrace>
                 </configuration>
             </plugin>
         </plugins>

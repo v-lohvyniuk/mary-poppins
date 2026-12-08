@@ -1,4 +1,4 @@
-package com.merrypoppins.m07_loops_arrays;
+package com.merrypoppins.m07_arrays_for;
 
 /**
  * Exercise 1: a bank statement as an array of payments.
@@ -11,7 +11,10 @@ public class Statement {
     /**
      * The first payment on the statement.
      *
-     * Example: {1250, 400, 9900} -> 1250
+     *   amounts              | result
+     *   ---------------------+-------
+     *   {1250, 400, 9900}    | 1250
+     *   {700, 25}            | 700
      */
     static int firstPayment(int[] amounts) {
         // TODO
@@ -21,7 +24,11 @@ public class Statement {
     /**
      * The last payment on the statement. It must work for a statement of ANY length.
      *
-     * Examples: {1250, 400, 9900} -> 9900,   {700, 25} -> 25
+     *   amounts              | result
+     *   ---------------------+-------
+     *   {1250, 400, 9900}    | 9900
+     *   {700, 25}            | 25
+     *   {5000}               | 5000
      */
     static int lastPayment(int[] amounts) {
         // TODO
@@ -31,7 +38,10 @@ public class Statement {
     /**
      * How many payments are on the statement.
      *
-     * Example: {1250, 400, 9900} -> 3
+     *   amounts              | result
+     *   ---------------------+-------
+     *   {1250, 400, 9900}    | 3
+     *   {700, 25}            | 2
      */
     static int paymentCount(int[] amounts) {
         // TODO

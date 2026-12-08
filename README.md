@@ -1,4 +1,4 @@
-# Merry Poppins: Java + test automation tutor
+# Mary Poppins: Java + test automation tutor
 
 An AI tutor that runs inside Claude Code. It teaches Java and test automation in short sessions, quizzes old topics with spaced repetition, and checks exercises by running the tests. It **never writes the exercise code for you**.
 

@@ -1,0 +1,108 @@
+<h2 class="sr-only">Which box changes: four versions of one line in a loyalty-points method. Guess the value of points after the line, or that it won't compile, then run it and see the boxes and the real check.sh output.</h2>
+<style>
+.ad-code{font-family:var(--font-mono);font-size:13px;line-height:1.7;background:var(--bg-neutral);border-radius:8px;padding:10px 14px;margin:8px 0 12px;white-space:pre}
+.ad-hl{background:var(--bg-accent);color:var(--text-accent);border-radius:4px;padding:0 4px}
+.ad-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--text-secondary)}
+.ad-row input{width:90px}
+.ad-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:10px 0}
+.ad-box{border:0.5px solid var(--border-strong);border-radius:12px;padding:10px 12px}
+.ad-box .n{font-family:var(--font-mono);font-size:13px;color:var(--text-secondary)}
+.ad-box .v{font-size:22px;font-weight:500}
+.ad-box .old{font-size:13px;color:var(--text-secondary);text-decoration:line-through;margin-left:8px}
+.ad-out{font-family:var(--font-mono);font-size:13px;line-height:1.7;border:0.5px solid var(--border-strong);border-radius:8px;padding:10px 14px;min-height:24px;white-space:pre-wrap}
+.ad-small{font-size:13px;color:var(--text-secondary);margin:4px 0}
+.ad-bad{color:var(--text-danger)}
+.ad-good{color:var(--text-success)}
+</style>
+<div class="ad-row" id="ad-pick"></div>
+<div class="ad-code" id="ad-code"></div>
+<div class="ad-row">
+  <span>After line 7, points is</span>
+  <input id="ad-in" type="text" inputmode="numeric" placeholder="a number">
+  <button id="ad-num">Run</button>
+  <span>or</span>
+  <button id="ad-nc">it won't compile</button>
+</div>
+<div class="ad-small" id="ad-err"></div>
+<div class="ad-small" id="ad-verdict"></div>
+<div class="ad-boxes" id="ad-boxes"></div>
+<div class="ad-small">What happens (compile errors as bash scripts/check.sh shows them)</div>
+<div class="ad-out" id="ad-out"></div>
+<script>
+var AD = {
+  lines: [
+    "points = points + 50;",
+    "int points = points + 50;",
+    "bonus = points + 50;",
+    "points + 50 = points;"
+  ],
+  code: function (k) {
+    return ["package com.merrypoppins.demo;", "", "class Loyalty {", "    static int addBonus() {", "        int points = 120;", "        int bonus = 0;", "        " + AD.lines[k], "        return points;", "    }", "}"];
+  },
+  run: function (k) {
+    if (k === 0) return {compiles: true, points: 170, bonus: 0};
+    if (k === 1) return {compiles: false, message: "variable points is already defined in method addBonus()"};
+    if (k === 2) return {compiles: true, points: 120, bonus: 170};
+    return {compiles: false, message: "unexpected type"};
+  },
+  checkOutput: function (k) {
+    var r = AD.run(k);
+    if (!r.compiles) return "Result: COMPILE ERROR (1 problem(s)) - the code could not be built, so no tests ran.\nNote: one broken file anywhere in exercises/ stops ALL modules from building.\n  src/main/java/com/merrypoppins/demo/Loyalty.java line 7: " + r.message;
+    return "Compiles. addBonus() returns " + r.points + ".";
+  },
+  parseGuess: function (text) {
+    var t = String(text).trim();
+    if (t === "") return {error: "Enter a number first, or press “it won't compile”."};
+    if (!/^-?\d+$/.test(t)) return {error: "Enter a whole number, like 150."};
+    return {value: parseInt(t, 10)};
+  },
+  judge: function (k, guess) {
+    var r = AD.run(k);
+    if (guess === "nc") return !r.compiles;
+    return r.compiles && r.points === guess;
+  }
+};
+if (typeof document !== "undefined") {
+  var ad = {k: 0};
+  var $ = function (id) { return document.getElementById(id); };
+  var adBoxes = function (r) {
+    if (!r) { $("ad-boxes").innerHTML = ""; return; }
+    var box = function (name, before, after) {
+      return '<div class="ad-box"><div class="n">' + name + '</div><div class="v">' + after + (before !== after ? '<span class="old">' + before + "</span>" : "") + "</div></div>";
+    };
+    $("ad-boxes").innerHTML = box("points", 120, r.points) + box("bonus", 0, r.bonus);
+  };
+  var adDraw = function () {
+    var pick = "<span>Line 7 is</span>";
+    for (var k = 0; k < AD.lines.length; k++) pick += '<button data-k="' + k + '"' + (k === ad.k ? ' style="border-color:var(--border-accent)"' : "") + ">version " + (k + 1) + "</button>";
+    $("ad-pick").innerHTML = pick;
+    var bs = $("ad-pick").querySelectorAll("button");
+    for (var b = 0; b < bs.length; b++) bs[b].onclick = (function (x) { return function () { ad.k = x; adClear(); adDraw(); }; })(parseInt(bs[b].getAttribute("data-k"), 10));
+    var lines = AD.code(ad.k);
+    var html = "";
+    for (var i = 0; i < lines.length; i++) {
+      var safe = lines[i].replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      html += (i === 6 ? '<span class="ad-hl">' + safe + "</span>" : safe) + "\n";
+    }
+    $("ad-code").innerHTML = html;
+  };
+  var adClear = function () { $("ad-err").textContent = ""; $("ad-verdict").textContent = ""; $("ad-out").textContent = ""; adBoxes(null); $("ad-in").value = ""; };
+  var adShow = function (guess) {
+    var r = AD.run(ad.k);
+    var right = AD.judge(ad.k, guess);
+    $("ad-verdict").innerHTML = right ? '<span class="ad-good">Your guess was right.</span>' : '<span class="ad-bad">Your guess was wrong. Look at the boxes and the output.</span>';
+    adBoxes(r.compiles ? r : null);
+    $("ad-out").textContent = AD.checkOutput(ad.k);
+  };
+  $("ad-num").onclick = function () {
+    var g = AD.parseGuess($("ad-in").value);
+    if (g.error) { $("ad-err").innerHTML = '<span class="ad-bad">' + g.error + "</span>"; return; }
+    $("ad-err").textContent = "";
+    adShow(g.value);
+  };
+  $("ad-nc").onclick = function () { $("ad-err").textContent = ""; adShow("nc"); };
+  $("ad-in").oninput = function () { $("ad-err").textContent = ""; };
+  $("ad-in").onkeydown = function (e) { if (e.key === "Enter") $("ad-num").onclick(); };
+  adDraw();
+}
+</script>

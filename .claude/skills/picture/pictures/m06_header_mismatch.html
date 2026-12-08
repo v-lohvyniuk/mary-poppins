@@ -1,0 +1,103 @@
+<h2 class="sr-only">Method header detective: read a real test or compiler message, then click the part of the method it is about. Four cases.</h2>
+<style>
+.hm-msg{font-family:var(--font-mono);font-size:13px;line-height:1.7;border:0.5px solid var(--border-strong);border-radius:8px;padding:10px 14px;white-space:pre-wrap;margin:6px 0 12px}
+.hm-code{font-family:var(--font-mono);font-size:13px;line-height:2;background:var(--bg-neutral);border-radius:8px;padding:10px 14px;margin:6px 0 12px;white-space:pre}
+.hm-part{cursor:pointer;border-radius:4px;padding:1px 3px;border:0.5px dashed var(--border-stronger)}
+.hm-part.right{background:var(--bg-success);border-color:var(--border-success)}
+.hm-part.wrong{background:var(--bg-danger);border-color:var(--border-danger)}
+.hm-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--text-secondary)}
+.hm-small{font-size:13px;color:var(--text-secondary);margin:4px 0}
+.hm-bad{color:var(--text-danger)}
+.hm-good{color:var(--text-success)}
+</style>
+<div class="hm-row" id="hm-pick"></div>
+<div class="hm-small" id="hm-calllabel"></div>
+<div class="hm-msg" id="hm-msg"></div>
+<div class="hm-small">Recipe.java: click the part the message is about</div>
+<div class="hm-code" id="hm-code"></div>
+<div class="hm-small" id="hm-verdict"></div>
+<div class="hm-code" id="hm-fixed" style="display:none"></div>
+<div class="hm-row"><button id="hm-why">Why?</button><span class="hm-small" id="hm-whytext"></span></div>
+<script>
+var HM = {
+  cases: [
+    {
+      call: "The test calls: Recipe.gramsFor(3, 200)",
+      message: "  [FAILED] RecipeTest.gramsForPeopleAndPortion [YourMethod.java line 51]\n      Recipe has a method called gramsFor, but its inputs don't match. Yours: gramsFor(int). The test needs: gramsFor(int, int). Check the types in the brackets and their order.",
+      name: "gramsFor", params: "(int people)", ret: "return grams;",
+      right: ["params"], fixed: "static int gramsFor(int people, int gramsEach) {\n    return people * gramsEach;\n}",
+      why: "The name matches, but the test sends two ints and your brackets take one. What goes in = the brackets."
+    },
+    {
+      call: "The test calls: Recipe.gramsFor(3)",
+      message: "  [FAILED] RecipeTest.gramsForThreePeople [YourMethod.java line 59]\n      Recipe has no method gramsFor(int) yet. Methods found in Recipe: gramsPer(int). Check the name: spelling and capitals count.",
+      name: "gramsPer", params: "(int people)", ret: "return grams;",
+      right: ["name"], fixed: "static int gramsFor(int people) {",
+      why: "Java finds a method by its exact name. gramsPer is a different method from gramsFor."
+    },
+    {
+      call: "The test calls: Recipe.gramsFor(3)",
+      message: "  [FAILED] RecipeTest.gramsForThreePeople [RecipeTest.java line 14]\n      gramsFor(3) should be 600 ==> expected: <600> but was: <200>",
+      name: "gramsFor", params: "(int people)", ret: "return 200;",
+      right: ["ret"], fixed: "return grams;",
+      why: "The box grams has 600, but the return line hands back the fixed number 200. The answer has to come from the box."
+    },
+    {
+      call: "The build stops before any test runs:",
+      message: "Result: COMPILE ERROR (1 problem(s)) - the code could not be built, so no tests ran.\nNote: one broken file anywhere in exercises/ stops ALL modules from building.\n  src/main/java/com/merrypoppins/demo/Recipe.java line 6: incompatible types: boolean cannot be converted to int",
+      name: "gramsFor", params: "(int people)", ret: "return true;",
+      right: ["ret", "out"], fixed: "return grams;",
+      why: "Line 6 hands back true (a boolean), but the header promises an int. What comes out (int) and what return hands back must be the same type."
+    }
+  ],
+  parts: function (c) {
+    return [
+      {id: "cls", text: "class Recipe {", line: 3},
+      {id: "static", text: "static", line: 4},
+      {id: "out", text: "int", line: 4},
+      {id: "name", text: c.name, line: 4},
+      {id: "params", text: c.params, line: 4},
+      {id: "body", text: "int grams = people * 200;", line: 5},
+      {id: "ret", text: c.ret, line: 6}
+    ];
+  },
+  judge: function (k, partId) { return HM.cases[k].right.indexOf(partId) >= 0; }
+};
+if (typeof document !== "undefined") {
+  var hm = {k: 0, clicked: null};
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+  var hmPart = function (p) {
+    var cls = "hm-part";
+    if (hm.clicked === p.id) cls += HM.judge(hm.k, p.id) ? " right" : " wrong";
+    return '<span class="' + cls + '" data-p="' + p.id + '">' + esc(p.text) + "</span>";
+  };
+  var hmDraw = function () {
+    var pick = "";
+    for (var k = 0; k < HM.cases.length; k++) pick += '<button data-k="' + k + '"' + (k === hm.k ? ' style="border-color:var(--border-accent)"' : "") + ">case " + (k + 1) + "</button>";
+    $("hm-pick").innerHTML = pick;
+    var bs = $("hm-pick").querySelectorAll("button");
+    for (var b = 0; b < bs.length; b++) bs[b].onclick = (function (x) { return function () { hm.k = x; hm.clicked = null; $("hm-fixed").style.display = "none"; $("hm-verdict").textContent = ""; $("hm-whytext").textContent = ""; hmDraw(); }; })(parseInt(bs[b].getAttribute("data-k"), 10));
+    var c = HM.cases[hm.k];
+    var p = HM.parts(c);
+    $("hm-calllabel").textContent = c.call;
+    $("hm-msg").textContent = c.message;
+    $("hm-code").innerHTML =
+      "package com.merrypoppins.demo;\n\n" + esc(p[0].text) + "\n    " + hmPart(p[1]) + " " + hmPart(p[2]) + " " + hmPart(p[3]) + hmPart(p[4]) + " {\n        " +
+      hmPart(p[5]) + "\n        " + hmPart(p[6]) + "\n    }\n}";
+    var ps = $("hm-code").querySelectorAll(".hm-part");
+    for (var i = 0; i < ps.length; i++) ps[i].onclick = (function (x) { return function () { hmClick(x); }; })(ps[i].getAttribute("data-p"));
+  };
+  var hmClick = function (id) {
+    hm.clicked = id;
+    $("hm-whytext").textContent = "";
+    var ok = HM.judge(hm.k, id);
+    $("hm-fixed").style.display = ok ? "" : "none";
+    $("hm-fixed").textContent = ok ? "Fixed:\n" + HM.cases[hm.k].fixed : "";
+    $("hm-verdict").innerHTML = ok ? '<span class="hm-good">Yes, that part.</span>' : '<span class="hm-bad">Not that part. Read the message again: what does it name?</span>';
+    hmDraw();
+  };
+  $("hm-why").onclick = function () { $("hm-whytext").textContent = hm.clicked === null ? "Click a part first." : HM.cases[hm.k].why; };
+  hmDraw();
+}
+</script>

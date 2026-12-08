@@ -1,4 +1,4 @@
-package com.merrypoppins.m07_loops_arrays;
+package com.merrypoppins.m08_loops_scope;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
