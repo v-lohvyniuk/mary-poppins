@@ -346,8 +346,8 @@
         "put ! in front: !cardBlocked flips true and false",
         "a single = puts false INTO the box, it does not ask a question"
       ],
-      "interval_days": 4,
-      "due_date": "2026-12-05",
+      "interval_days": 8,
+      "due_date": "2026-12-16",
       "history": [
         {
           "date": "2026-11-26",
@@ -363,6 +363,10 @@
         },
         {
           "date": "2026-12-01",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-08",
           "result": "correct"
         }
       ]
@@ -469,8 +473,8 @@
         "keep the sentence order: amount, then more than, then limit",
         "test it with real numbers: 1000 vs limit 50000 should be false"
       ],
-      "interval_days": 4,
-      "due_date": "2026-12-05",
+      "interval_days": 8,
+      "due_date": "2026-12-16",
       "history": [
         {
           "date": "2026-11-27",
@@ -482,6 +486,10 @@
         },
         {
           "date": "2026-12-01",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-08",
           "result": "correct"
         }
       ]
@@ -749,11 +757,15 @@
         "A first: the new file is in the tray (staging)",
         "M second: a newer edit is on the table (working folder), not staged yet"
       ],
-      "interval_days": 2,
-      "due_date": "2026-12-05",
+      "interval_days": 4,
+      "due_date": "2026-12-12",
       "history": [
         {
           "date": "2026-12-03",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-08",
           "result": "correct"
         }
       ]
@@ -766,11 +778,15 @@
         "contains finds the letters anywhere in the line, for example in the file name",
         "that gives a false positive; startsWith looks only at the beginning"
       ],
-      "interval_days": 2,
-      "due_date": "2026-12-05",
+      "interval_days": 4,
+      "due_date": "2026-12-12",
       "history": [
         {
           "date": "2026-12-03",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-08",
           "result": "correct"
         }
       ]
@@ -801,12 +817,16 @@
         "it is saved only on your laptop, in the local history",
         "git push sends it to GitHub (git pull goes the other way)"
       ],
-      "interval_days": 1,
-      "due_date": "2026-12-05",
+      "interval_days": 2,
+      "due_date": "2026-12-10",
       "history": [
         {
           "date": "2026-12-04",
           "result": "wrong"
+        },
+        {
+          "date": "2026-12-08",
+          "result": "correct"
         }
       ]
     },
@@ -819,10 +839,14 @@
         "after git add the change is on the tray (staging), and git diff shows only changes still on the table (not staged)"
       ],
       "interval_days": 1,
-      "due_date": "2026-12-05",
+      "due_date": "2026-12-09",
       "history": [
         {
           "date": "2026-12-04",
+          "result": "wrong"
+        },
+        {
+          "date": "2026-12-08",
           "result": "wrong"
         }
       ]
@@ -836,12 +860,16 @@
         "the rule is an exact name: the text must be exactly the same, like equals",
         "rules match the start (a folder), the end (a file type) or the exact name"
       ],
-      "interval_days": 1,
-      "due_date": "2026-12-05",
+      "interval_days": 2,
+      "due_date": "2026-12-10",
       "history": [
         {
           "date": "2026-12-04",
           "result": "wrong"
+        },
+        {
+          "date": "2026-12-08",
+          "result": "correct"
         }
       ]
     },
@@ -966,6 +994,57 @@
       ],
       "interval_days": 1,
       "due_date": "2026-12-08",
+      "history": []
+    },
+    {
+      "id": "m06-002",
+      "module": "m06_methods",
+      "question": "minutesForEggs(eggs) returns 3 + eggs. totalMinutes(eggs) returns minutesForEggs(eggs) + 2. What does totalMinutes(5) hand back, and why?",
+      "expected_answer": [
+        "10",
+        "the inner call runs first and BECOMES the value it hands back: minutesForEggs(5) becomes 8",
+        "then totalMinutes adds 2 to that value"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-09",
+      "history": []
+    },
+    {
+      "id": "m06-003",
+      "module": "m06_methods",
+      "question": "static int share(int total, int people) is called as share(4, 100). What is in total, and will Java warn you?",
+      "expected_answer": [
+        "4: values go in by position, not by name",
+        "so people is 100, which is probably a bug",
+        "Java does not warn: both are int, so it compiles and gives a wrong result"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-09",
+      "history": []
+    },
+    {
+      "id": "m06-004",
+      "module": "m06_methods",
+      "question": "What is the difference between println and return?",
+      "expected_answer": [
+        "println shows a line to a person, and the code gets nothing",
+        "return hands a value to the caller, so it can be stored or checked by a test"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-09",
+      "history": []
+    },
+    {
+      "id": "m06-005",
+      "module": "m06_methods",
+      "question": "Inside totalCostCents(int amountCents) you write feeCents(fee). Why does Java say cannot find symbol, and what goes in the brackets?",
+      "expected_answer": [
+        "fee is a box inside feeCents only; other methods cannot see it",
+        "pass a box that exists here: the input amountCents",
+        "in a call write only the value or box, no type"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-09",
       "history": []
     }
   ]

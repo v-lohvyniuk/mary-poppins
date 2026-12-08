@@ -19,7 +19,14 @@ public class TransferCosts {
      *   Out:         an int, the fee in cents
      *   Examples:    10000 -> 100,   2000 -> 50 (1% would be only 20, so the minimum 50 is used)
      */
-    // TODO: write the method feeCents here
+    static int feeCents (int amountCents){
+        int fee = amountCents / 100; 
+        if (fee > 50){
+            return fee;
+        } else {
+            return 50;
+        }
+    }
 
 
     /*
@@ -31,7 +38,9 @@ public class TransferCosts {
      *   Out:         an int
      *   Example:     10000 -> 10100
      */
-    // TODO: write the method totalCostCents here
+    static int totalCostCents (int amountCents){
+        return feeCents(amountCents) + amountCents;
+    }
 
 
     /*
@@ -44,6 +53,10 @@ public class TransferCosts {
      *   Examples:    balance 10100, amount 10000 -> true
      *                balance 10000, amount 10000 -> false (the fee doesn't fit)
      */
-    // TODO: write the method canAfford here
+    static boolean canAfford (int balanceCents, int amountCents){
+        boolean afford = balanceCents >= totalCostCents(amountCents);
+        return afford;
+    }
+    
 
 }
