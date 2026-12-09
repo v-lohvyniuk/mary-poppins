@@ -16,7 +16,9 @@ public class StepLog {
      *   Out:         nothing (void). It PRINTS one line.
      *   Example:     "Open the login screen"  prints   STEP: Open the login screen
      */
-    // TODO: write the method logStep here
+    static void logStep(String step){
+        System.out.println("STEP: " + step);
+    }
 
 
     /*
@@ -27,7 +29,9 @@ public class StepLog {
      *   Out:         a String
      *   Example:     2, "Enter the PIN"  ->  "Step 2: Enter the PIN"
      */
-    // TODO: write the method stepLine here
+    static String stepLine(int number, String step){
+        return "Step " + number + ": " + step;
+    }
 
 
     /*
@@ -39,6 +43,12 @@ public class StepLog {
      *   Examples:    "login", true      prints   PASS: login
      *                "transfer", false  prints   FAIL: transfer
      */
-    // TODO: write the method logResult here
+    static void logResult(String testName, boolean passed){
+        if (passed){
+            System.out.println("PASS: " + testName);
+        } else {
+            System.out.println("FAIL: " + testName);
+        }
+    }
 
 }

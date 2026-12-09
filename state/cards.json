@@ -8,8 +8,8 @@
         "the place where the program starts",
         "its lines run from top to bottom, in order"
       ],
-      "interval_days": 8,
-      "due_date": "2026-12-07",
+      "interval_days": 16,
+      "due_date": "2026-12-25",
       "history": [
         {
           "date": "2026-11-22",
@@ -21,6 +21,10 @@
         },
         {
           "date": "2026-11-29",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-09",
           "result": "correct"
         }
       ]
@@ -527,8 +531,8 @@
         "Total: 23 (left to right: text + 2 is text, then + 3)",
         "put the maths in parentheses: \"Total: \" + (2 + 3)"
       ],
-      "interval_days": 4,
-      "due_date": "2026-12-06",
+      "interval_days": 8,
+      "due_date": "2026-12-17",
       "history": [
         {
           "date": "2026-11-28",
@@ -536,6 +540,10 @@
         },
         {
           "date": "2026-12-02",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-09",
           "result": "correct"
         }
       ]
@@ -548,8 +556,8 @@
         "nothing: String methods hand back a NEW String, the original stays the same",
         "you must catch the result with =, for example name = name.trim(); or a new box"
       ],
-      "interval_days": 4,
-      "due_date": "2026-12-07",
+      "interval_days": 8,
+      "due_date": "2026-12-17",
       "history": [
         {
           "date": "2026-11-28",
@@ -561,6 +569,10 @@
         },
         {
           "date": "2026-12-03",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-09",
           "result": "correct"
         }
       ]
@@ -691,8 +703,8 @@
         "staging area: git add puts a change here",
         "history: git commit saves everything staged as one snapshot"
       ],
-      "interval_days": 1,
-      "due_date": "2026-12-07",
+      "interval_days": 2,
+      "due_date": "2026-12-11",
       "history": [
         {
           "date": "2026-12-02",
@@ -701,6 +713,10 @@
         {
           "date": "2026-12-06",
           "result": "wrong"
+        },
+        {
+          "date": "2026-12-09",
+          "result": "correct"
         }
       ]
     },
@@ -714,7 +730,7 @@
         "the newest edit is not staged yet: git add again before commit"
       ],
       "interval_days": 1,
-      "due_date": "2026-12-07",
+      "due_date": "2026-12-10",
       "history": [
         {
           "date": "2026-12-02",
@@ -722,6 +738,10 @@
         },
         {
           "date": "2026-12-06",
+          "result": "wrong"
+        },
+        {
+          "date": "2026-12-09",
           "result": "wrong"
         }
       ]
@@ -799,11 +819,15 @@
         "the tray (staged) edit goes into history",
         "the table edit stays behind; the code becomes space M"
       ],
-      "interval_days": 2,
-      "due_date": "2026-12-05",
+      "interval_days": 4,
+      "due_date": "2026-12-13",
       "history": [
         {
           "date": "2026-12-03",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-09",
           "result": "correct"
         }
       ]
@@ -954,8 +978,13 @@
         "like a test case: precondition on the left, expected result on the right"
       ],
       "interval_days": 1,
-      "due_date": "2026-12-05",
-      "history": []
+      "due_date": "2026-12-10",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "result": "wrong"
+        }
+      ]
     },
     {
       "id": "m05-015",
@@ -1045,6 +1074,30 @@
       ],
       "interval_days": 1,
       "due_date": "2026-12-09",
+      "history": []
+    },
+    {
+      "id": "m07-001",
+      "module": "m07_arrays_for",
+      "question": "int[] fees = {300, 150, 900, 75}; What are fees.length and fees[fees.length - 1]?",
+      "expected_answer": [
+        "4",
+        "75"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-10",
+      "history": []
+    },
+    {
+      "id": "m07-002",
+      "module": "m07_arrays_for",
+      "question": "[interview] arrays: What happens when you read index a.length of a Java array, and why?",
+      "expected_answer": [
+        "it crashes: ArrayIndexOutOfBoundsException",
+        "indexes go from 0 to length - 1, so index length does not exist"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-10",
       "history": []
     }
   ]

@@ -17,8 +17,8 @@ public class Statement {
      *   {700, 25}            | 700
      */
     static int firstPayment(int[] amounts) {
-        // TODO
-        return 0;
+        int first = amounts[0];
+        return first;
     }
 
     /**
@@ -31,8 +31,8 @@ public class Statement {
      *   {5000}               | 5000
      */
     static int lastPayment(int[] amounts) {
-        // TODO
-        return 0;
+        int last = amounts[amounts.length - 1];
+        return last;
     }
 
     /**
@@ -44,7 +44,7 @@ public class Statement {
      *   {700, 25}            | 2
      */
     static int paymentCount(int[] amounts) {
-        // TODO
-        return 0;
+        int count = amounts.length;
+        return count;
     }
 }
