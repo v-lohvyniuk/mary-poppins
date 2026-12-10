@@ -37,8 +37,8 @@
         "prints the text between the quotes to the console",
         "one println = one line"
       ],
-      "interval_days": 8,
-      "due_date": "2026-12-07",
+      "interval_days": 16,
+      "due_date": "2026-12-26",
       "history": [
         {
           "date": "2026-11-22",
@@ -51,6 +51,10 @@
         {
           "date": "2026-11-29",
           "result": "correct"
+        },
+        {
+          "date": "2026-12-10",
+          "result": "correct"
         }
       ]
     },
@@ -62,8 +66,8 @@
         "every instruction ends with ; like a full stop",
         "// starts a comment: a note for humans that Java skips"
       ],
-      "interval_days": 8,
-      "due_date": "2026-12-08",
+      "interval_days": 16,
+      "due_date": "2026-12-26",
       "history": [
         {
           "date": "2026-11-23",
@@ -75,6 +79,10 @@
         },
         {
           "date": "2026-11-30",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-10",
           "result": "correct"
         }
       ]
@@ -88,8 +96,8 @@
         "the message: what Java expected",
         "fix the first error first, then run again"
       ],
-      "interval_days": 8,
-      "due_date": "2026-12-08",
+      "interval_days": 16,
+      "due_date": "2026-12-26",
       "history": [
         {
           "date": "2026-11-23",
@@ -101,6 +109,10 @@
         },
         {
           "date": "2026-11-30",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-10",
           "result": "correct"
         }
       ]
@@ -114,8 +126,8 @@
         "balance = the name of the box",
         "100 = the starting value"
       ],
-      "interval_days": 8,
-      "due_date": "2026-12-08",
+      "interval_days": 16,
+      "due_date": "2026-12-26",
       "history": [
         {
           "date": "2026-11-23",
@@ -127,6 +139,10 @@
         },
         {
           "date": "2026-11-30",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-10",
           "result": "correct"
         }
       ]
@@ -616,8 +632,8 @@
         "the part in quotes is the fixed word you search for, like the Ctrl+F box",
         "searching a text inside itself is always true"
       ],
-      "interval_days": 4,
-      "due_date": "2026-12-07",
+      "interval_days": 8,
+      "due_date": "2026-12-18",
       "history": [
         {
           "date": "2026-11-29",
@@ -625,6 +641,10 @@
         },
         {
           "date": "2026-12-03",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-10",
           "result": "correct"
         }
       ]
@@ -995,9 +1015,14 @@
         "pwd prints the folder you are in now",
         "the project folder is merry-poppins (with a dash), not merrypoppins"
       ],
-      "interval_days": 1,
-      "due_date": "2026-12-07",
-      "history": []
+      "interval_days": 2,
+      "due_date": "2026-12-12",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "result": "correct"
+        }
+      ]
     },
     {
       "id": "m05-016",
@@ -1009,8 +1034,13 @@
         "this is a computer rule, not a Git rule"
       ],
       "interval_days": 1,
-      "due_date": "2026-12-07",
-      "history": []
+      "due_date": "2026-12-11",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "result": "wrong"
+        }
+      ]
     },
     {
       "id": "m06-001",
@@ -1098,6 +1128,42 @@
       ],
       "interval_days": 1,
       "due_date": "2026-12-10",
+      "history": []
+    },
+    {
+      "id": "m07-003",
+      "module": "m07_arrays_for",
+      "question": "int total = 0; for (int i = 1; i < a.length; i++) { total = total + a[i]; } with a = {500, 200}. What is total, and what is the bug?",
+      "expected_answer": [
+        "200",
+        "it skips the first item: i must start at 0"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-11",
+      "history": []
+    },
+    {
+      "id": "m07-004",
+      "module": "m07_arrays_for",
+      "question": "[interview] for loop: Name the three parts of a classic for loop, and explain what an off-by-one bug is.",
+      "expected_answer": [
+        "start, keep-going condition, step after each round",
+        "one round too few or too many: starting at 1 skips the first item, <= runs past the end"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-11",
+      "history": []
+    },
+    {
+      "id": "m07-005",
+      "module": "m07_arrays_for",
+      "question": "int[] a = {500, 200, 100}; int total = 0; for (int i = 0; i < a.length; i++) { total = total + i; } What is total, and what is the bug?",
+      "expected_answer": [
+        "3 (it adds 0 + 1 + 2, the row numbers)",
+        "i is the row number; to add the value in that row use a[i]"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-11",
       "history": []
     }
   ]

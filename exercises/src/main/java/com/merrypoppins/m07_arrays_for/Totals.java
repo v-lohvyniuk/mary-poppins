@@ -17,8 +17,11 @@ public class Totals {
      *   {}                        | 0
      */
     static int totalCents(int[] amounts) {
-        // TODO: use a for loop
-        return 0;
+        int result = 0;
+        for (int i = 0; i < amounts.length; i++){
+           result = result + amounts[i]; 
+        }
+        return result;
     }
 
     /**
@@ -30,8 +33,13 @@ public class Totals {
      *   {100, 200}                | 50000      | 0
      */
     static int countAbove(int[] amounts, int limitCents) {
-        // TODO: use a for loop
-        return 0;
+        int count = 0;
+        for (int i = 0; i < amounts.length; i++){
+            if (amounts[i] > limitCents){
+                count ++;
+            }   
+        }
+        return count;
     }
 
     /**

@@ -1,9 +1,9 @@
 # Learning progress
 
 **Current module:** m07_arrays_for
-**Current step:** m06 closed (PASS 25/25, all Done-when met). m07 concept 1 (arrays, index from 0, length - 1) taught, teach-back ✅. Statement.java done (its tests green). Totals + countRefunds not started (concept 2 not taught yet). Naming point open: `amount` for a count in Statement.java:47.
-**Next session starts with:** quiz (incl. m07-001/002, m05-003, m05-014), then m07 concept 2 (classic `for` + running total, loop tracer without the `<=` switch), then Totals; then the countRefunds job loop (no hint first)
-**Sessions so far:** 18
+**Current step:** m07 concepts 1 + 2 taught (both teach-backs accepted; off-by-one "why" still vague). Statement + Totals (totalCents, countAbove) green: 17/21. Only the 4 RefundsTest crashes left (countRefunds job loop, not started). Naming point open: `amount` for a count in Statement.java:47.
+**Next session starts with:** quiz (incl. m07-001..005, m05-016), then the countRefunds job loop (no hint first: run check.sh, read the RefundsTest line out loud, open the line, fix only that), then /review for m07 (code review, off-by-one teach-back with the `<=` switch of the loop tracer)
+**Sessions so far:** 19
 
 ---
 
@@ -11,6 +11,11 @@
 <!-- The tutor adds items here for the lead to look at. Newest first.
      Format: - [ ] YYYY-MM-DD · module · what to look at · why (file/line if relevant)
      The reviewer ticks [x] or deletes items once handled. -->
+- [ ] 2026-12-10 · m07_arrays_for · job loop may be partly spoiled: while she fixed totalCents, the tutor said "`<=` adds an extra round, but leave that for now", and she then changed her own `<=` to `<` on line 21. She has also seen the RefundsTest crash lines (`Totals.java line 61`, "Index 4 out of bounds for length 4") in every check.sh run. No hint about countRefunds itself was given. Please judge whether the Done-when "found the bug from the output before any hint" still counts.
+- [ ] 2026-12-10 · m07_arrays_for · row number vs value: in totalCents she added `i`, then wanted `amounts.length`, then `amounts[0]`, before `amounts[i]` (level-2 hints). Also wrote `count = count++;` (stays 0, a classic Java trap not in the curriculum; tutor explained it, she switched to `count++`). Maybe worth a line in m07 Common mistakes.
+- [ ] 2026-12-10 · tooling · keyboard layout: a compile error ("cannot find symbol" on line 22) came from a Cyrillic `і` typed with the Ukrainian layout; it looks identical to `i`. She also typed "срусл" for "check". A quick tip from a human (layout indicator, or an editor setting that highlights non-ASCII) may save her time.
+- [ ] 2026-12-10 · process · session clock shows 167 min (13:10–15:57) with gaps (e.g. 37 → 81 min between two messages); she asked for "one more try" four times and then "one more hour" to finish Totals. Stayed motivated; small typos crept in late.
+- [ ] 2026-12-09 · git · `git push` worked, but GitHub says the repo moved to https://github.com/v-lohvyniuk/mary-poppins.git (the old merry-poppins URL redirects for now). Please update her remote URL with her (`git remote set-url origin ...`); the tutor can't run that command.
 - [ ] 2026-12-09 · m06 / m04 · parameter vs fixed text came back: in StepLog she hard-coded the example text (`println("Open the login screen")` with no input; `"Step " + number + ": Enter the PIN"`) and asked "why do I need String step?". Filling a template by hand ("Step ___: ___") got her to "Step number: step", then she fixed all three methods herself. Same gap as mentionsRefund (11-27): she reads the javadoc example as THE value. A human word on "example = one row of test data" may help before m07 tables.
 - [ ] 2026-12-09 · m06_methods · m06 closed: PASS 25/25; header teach-back on an unseen header (`averageRating`) first try; void vs return ✅ again in recap. She asked to switch back to English at the start. Session 104 min incl. ~5 min break; she chose to start m07 at 56 min and Statement at 65 min, stayed focused.
 - [ ] 2026-12-08 · m06_methods · tracing a nested call: for `totalMinutes(5)` (= `minutesForEggs(5) + 2`) she answered 7 twice, treating `minutesForEggs(5)` as just "5", not running its body. Asking about the inner body alone ("eggs is 5, what is after return?") → 8, then 10 right away. Variable scope too: wrote `feeCents(fee)` in totalCostCents (`fee` lives only inside feeCents); fixed after level-2 nudge. Worth watching in m07 when loops call methods.
@@ -75,12 +80,21 @@
 | 2026-12-04 | m05_git_basics | reading a spec "condition -> result": left = if, right = return; one answer only | PushCheck: answered with the whole Git workflow, then the left side, 5 misses; first draft counted into an int. After a 2-column table: correct chain, no hints. 12-06: canPushNow spec read right ("ALL" = and) but counted 2 rules instead of 3; signs guessed at first, then fixed piece by piece. 12-09: quiz m05-014 ❌ ("boolean true/false", didn't name which side goes where) | m05-014 | improving |
 | 2026-12-01 | m05_git_basics | `.gitignore` exact-name rule | said `notes.txt.old` is ignored by `notes.txt`; then, after a side-by-side compare, said the text is not the same. 12-02: `notes.txt.old` right on first try; sorted all 5 IgnoreRules rules right; but used `contains` for the exact name in code | m05-010 | improving |
 | 2026-12-02 | m04_strings | exact text compare: `equals` (same letters), not `==`, `contains` or `contentEquals` | IgnoreRules: `contentEquals` → `contains` → `==` → `equals` with level-2 hints; why: "== for objects, equals for strings" (partly). 12-06: quiz m04-006 ✅ first try (contains = anywhere, == = references, equals) | m04-006 | improving |
-| 2026-12-06 | m05_git_basics | Terminal navigation: `cd ..` = one folder up; `merry-poppins` (project) vs `merrypoppins` (Java package); dot files are hidden (not a Git thing) | said "one folder" up from m05_git_basics; found 7 by trying `cd ..` + `pwd`. Said `ls` shows what is "visible for Git" | new cards | open |
+| 2026-12-06 | m05_git_basics | Terminal navigation: `cd ..` = one folder up; `merry-poppins` (project) vs `merrypoppins` (Java package); dot files are hidden (not a Git thing) | said "one folder" up from m05_git_basics; found 7 by trying `cd ..` + `pwd`. Said `ls` shows what is "visible for Git". 12-10: m05-015 ✅ (cd .. + pwd); m05-016 ❌ again ("ls shows files that git ignore") | m05-015, m05-016 | open |
+| 2026-12-10 | m07_arrays_for | in a loop: `i` = row number, `amounts[i]` = the value in that row; `length` = how many rows | totalCents: added `i` (got 6 = 0+1+2+3), then proposed `amounts.length`, then wrote `amounts[0]` (same row every round), then `amounts[i]` after a level-2 pointer to her own `amounts[0]` in Statement. In the first trace she thought `i++` adds 1 to `total`. countAbove: `>` strict first try ✅, but first added the amount instead of 1 | m07-005 | open |
 
 ---
 
 ## Session log (newest first)
 <!-- /wrap-up inserts each new session directly BELOW this line. Do not reorder. -->
+
+### Session 19 · 2026-12-10 · 167 min on the clock (incl. gaps/breaks, active time unknown) · m07_arrays_for
+- **Covered:** quiz; m07 concept 2 (classic `for`: start / keep going while / after each round, running total) with a text trace, then the loop tracer (`i = 1` switch only; `<=` switch kept for later). Totals.java: totalCents and countAbove written, all TotalsTest green.
+- **Teach-back:** classic `for` (interview): 🔁 accepted after one fix (first said the 3rd part is "what to do"; then "start, condition, move further") · off-by-one with `i = 1`: said "Intro never printed" ✅, why vague ("because this is a rule") · prediction: first added +1 to the total each round (thought `i++` changes `total`), right after one fix
+- **Quiz:** 6/7 (m05-016 ❌: said `ls` hides files "that git ignores"; the dot = hidden file is a computer rule)
+- **Exercise:** in progress: 17/21, only RefundsTest (countRefunds job loop) left · highest hint level: 2 (row number vs value: added `i`, then `amounts.length`, then `amounts[0]`, then `amounts[i]` after pointing to her own `amounts[0]` in Statement; `count = count++` trap explained)
+- **Mood / energy:** motivated, asked for "one more try" four times and an extra hour; typos crept in late (Cyrillic `і`, "chreck")
+- **Next:** quiz (incl. m07-001..005, m05-016), countRefunds job loop (no hint first), then /review for m07
 
 ### Session 18 · 2026-12-09 · 104 min (incl. ~5 min break) · m06_methods → m07_arrays_for
 - **Covered:** quiz; `void` vs `return` recap; StepLog written (logStep, stepLine, logResult) → m06 PASS 25/25; header teach-back; m06 closed. m07 concept 1 (arrays, index from 0, `length`, last = `length - 1`, out of bounds) with the array picture; Statement.java (first/last/count) green with no hints.
