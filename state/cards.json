@@ -156,8 +156,8 @@
         "subtracts 30",
         "stores the result back in balance (the old value is gone)"
       ],
-      "interval_days": 8,
-      "due_date": "2026-12-08",
+      "interval_days": 16,
+      "due_date": "2026-12-27",
       "history": [
         {
           "date": "2026-11-23",
@@ -169,6 +169,10 @@
         },
         {
           "date": "2026-11-30",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-11",
           "result": "correct"
         }
       ]
@@ -455,8 +459,8 @@
         "so the order of the checks matters: most important rule first",
         "the final else runs only if nothing above was true"
       ],
-      "interval_days": 2,
-      "due_date": "2026-12-09",
+      "interval_days": 4,
+      "due_date": "2026-12-15",
       "history": [
         {
           "date": "2026-11-27",
@@ -480,6 +484,10 @@
         },
         {
           "date": "2026-12-07",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-11",
           "result": "correct"
         }
       ]
@@ -658,8 +666,8 @@
         "equals checks if the letters are the same",
         "text from an API or file is a different object, so == fails even when the letters match"
       ],
-      "interval_days": 4,
-      "due_date": "2026-12-08",
+      "interval_days": 8,
+      "due_date": "2026-12-19",
       "history": [
         {
           "date": "2026-11-30",
@@ -667,6 +675,10 @@
         },
         {
           "date": "2026-12-04",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-11",
           "result": "correct"
         }
       ]
@@ -926,11 +938,15 @@
         "behind: GitHub has commits you do not have yet (pull brings them)",
         "safe order: commit, then pull, then push"
       ],
-      "interval_days": 2,
-      "due_date": "2026-12-08",
+      "interval_days": 4,
+      "due_date": "2026-12-15",
       "history": [
         {
           "date": "2026-12-06",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-11",
           "result": "correct"
         }
       ]
@@ -944,11 +960,15 @@
         "the code is a space then M: changed, not staged; the tray stays empty",
         "MM needs a git add BETWEEN two edits"
       ],
-      "interval_days": 2,
-      "due_date": "2026-12-08",
+      "interval_days": 4,
+      "due_date": "2026-12-15",
       "history": [
         {
           "date": "2026-12-06",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-11",
           "result": "correct"
         }
       ]
@@ -962,11 +982,15 @@
         "== checks the very same object, not the same letters; text from outside fails",
         "equals checks the same letters, exactly"
       ],
-      "interval_days": 2,
-      "due_date": "2026-12-08",
+      "interval_days": 4,
+      "due_date": "2026-12-15",
       "history": [
         {
           "date": "2026-12-06",
+          "result": "correct"
+        },
+        {
+          "date": "2026-12-11",
           "result": "correct"
         }
       ]
@@ -1051,9 +1075,14 @@
         "return hands the value back to the code that called the method",
         "return ends the method right there"
       ],
-      "interval_days": 1,
-      "due_date": "2026-12-08",
-      "history": []
+      "interval_days": 2,
+      "due_date": "2026-12-13",
+      "history": [
+        {
+          "date": "2026-12-11",
+          "result": "correct"
+        }
+      ]
     },
     {
       "id": "m06-002",
@@ -1164,6 +1193,31 @@
       ],
       "interval_days": 1,
       "due_date": "2026-12-11",
+      "history": []
+    },
+    {
+      "id": "m08-001",
+      "module": "m08_loops_scope",
+      "question": "int n = 1; while (n < 20) { System.out.println(n); n = n * 3; } How many lines are printed?",
+      "expected_answer": [
+        "3",
+        "1, 3, 9; then n is 27 and the loop stops"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-12",
+      "history": []
+    },
+    {
+      "id": "m08-002",
+      "module": "m08_loops_scope",
+      "question": "[interview] loops: When do you use a for-each, a classic for, and a while?",
+      "expected_answer": [
+        "for-each: every item, no index needed",
+        "classic for: you need the index",
+        "while: number of rounds unknown, repeat until a condition changes"
+      ],
+      "interval_days": 1,
+      "due_date": "2026-12-12",
       "history": []
     }
   ]

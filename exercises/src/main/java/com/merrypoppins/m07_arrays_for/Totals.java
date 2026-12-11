@@ -18,7 +18,7 @@ public class Totals {
      */
     static int totalCents(int[] amounts) {
         int result = 0;
-        for (int i = 0; i < amounts.length; i++){
+        for (int i = 0; i < amounts.length; i++) {
            result = result + amounts[i]; 
         }
         return result;
@@ -34,9 +34,9 @@ public class Totals {
      */
     static int countAbove(int[] amounts, int limitCents) {
         int count = 0;
-        for (int i = 0; i < amounts.length; i++){
+        for (int i = 0; i < amounts.length; i++) {
             if (amounts[i] > limitCents){
-                count ++;
+                count++;
             }   
         }
         return count;
@@ -57,7 +57,7 @@ public class Totals {
      */
     static int countRefunds(int[] amounts) {
         int refunds = 0;
-        for (int i = 0; i <= amounts.length; i++) {
+        for (int i = 0; i < amounts.length; i++) {
             if (amounts[i] < 0) {
                 refunds = refunds + 1;
             }
